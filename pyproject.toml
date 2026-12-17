@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "probcert"
+version = "1.0.0"
+description = "Proof-Carrying Exact Probabilistic Loop Kernels, Signed Fixed-Point Inference & Dilated Schur-Cohn-Bezoutian Certifier"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+keywords = [
+  "probabilistic-programming",
+  "formal-verification",
+  "lean4",
+  "generating-functions",
+  "schur-cohn",
+  "bezoutian",
+  "loop-kernels",
+  "quantum-programs",
+  "avx512",
+]
+dependencies = [
+  "z3-solver>=4.13.0",
+]
+
+[project.scripts]
+probcert = "probcert.mcp_adapter:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.8.0",
+  "ty>=0.0.1a1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/probcert"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = ["-ra"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ty.environment]
+python-version = "3.14"

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use ProbCert, its Lean 4.37.0 proof tower, or its verified golden vectors, please cite this work."
+title: "ProbCert: Proof-Carrying Exact Probabilistic Loop Kernels, Signed Fixed-Point Inference, and Dilated Schur-Cohn-Bezoutian Certifier"
+version: "1.0.0"
+date-released: "2026-12-16"
+license:
+  - MIT
+  - CC0-1.0
+repository-code: "https://github.com/inSeas0n/probcert-frontier"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "probabilistic programming"
+  - "formal verification"
+  - "Lean 4"
+  - "signed fixed points"
+  - "Schur-Cohn-Bezoutian"
+  - "probabilistic loop kernels"
+  - "operator-valued generating functions"
+  - "AVX-512"
+abstract: >-
+  ProbCert is a proof-carrying exact probabilistic loop certifier unifying signed l1
+  fixed-point exit uniqueness, arbitrary-degree dilated Schur-Cohn-Bezoutian U D U^T
+  closed-unit-disk zero-freeness certificates, second-order rational loop kernel equivalence,
+  exact Bayesian conditioning, classical-quantum homogeneous OFPS determinant stability,
+  and certified exponential tail bounds across a Pure-Init Lean 4.37.0 proof tower,
+  Z3 symbolic verifier, compiled C++20/AVX-512F checker DLL, and Python drop-in/MCP shim.

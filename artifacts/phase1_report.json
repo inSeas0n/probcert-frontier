@@ -1,0 +1,941 @@
+{
+  "schema_version": "probcert-phase1-report-v1",
+  "probcert_version": "1.0.0",
+  "all_passed": true,
+  "total_elapsed_ms": 70514.91,
+  "gpu_posture": {
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "zero_gpu_env_ok": true,
+    "ollama": {
+      "ollama_reachable": true,
+      "loaded_models": 1,
+      "size_vram_bytes": 0,
+      "zero_vram_ok": true
+    }
+  },
+  "cohort_a": {
+    "cohort": "A",
+    "elapsed_ms": 44.17,
+    "all_passed": true,
+    "golden_4way_parity": {
+      "schema_version": "probcert-4way-parity-v1",
+      "lean_version": "4.37.0",
+      "native_abi": 1,
+      "native_avx512f": true,
+      "sha256_3way_match": true,
+      "golden_sha256": "90263dcbdbbbad2d2c8eec5c6c600365cfccfc4df9a605b9d1481ebd787bf058",
+      "total_vectors": 20,
+      "passed_vectors": 20,
+      "all_passed": true,
+      "rows": [
+        {
+          "id": "geo_half",
+          "category": "fixed_point_jury1",
+          "lean_verdict": true,
+          "python_verdict": true,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": true,
+          "oracle_mc_5sigma": true,
+          "all_agree": true
+        },
+        {
+          "id": "geo_three_quarters",
+          "category": "fixed_point_jury1",
+          "lean_verdict": true,
+          "python_verdict": true,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": true,
+          "oracle_mc_5sigma": true,
+          "all_agree": true
+        },
+        {
+          "id": "negbin_r2_half",
+          "category": "fixed_point_factorized_mul",
+          "lean_verdict": true,
+          "python_verdict": true,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": true,
+          "oracle_mc_5sigma": true,
+          "all_agree": true
+        },
+        {
+          "id": "osc_signed_deg2",
+          "category": "signed_l1_oscillating_deg2",
+          "lean_verdict": true,
+          "python_verdict": true,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": true,
+          "oracle_mc_5sigma": true,
+          "all_agree": true
+        },
+        {
+          "id": "osc_signed_deg3_bezoutian",
+          "category": "signed_l1_dilated_bezoutian_deg3",
+          "lean_verdict": true,
+          "python_verdict": true,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": true,
+          "oracle_mc_5sigma": true,
+          "all_agree": true
+        },
+        {
+          "id": "kernel_equiv_valid",
+          "category": "loop_kernel_equiv",
+          "lean_verdict": true,
+          "python_verdict": true,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "kernel_equiv_bug3_reject",
+          "category": "loop_kernel_bug3_reject",
+          "lean_verdict": false,
+          "python_verdict": false,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "bayes_cond_ge2",
+          "category": "bayes_posterior",
+          "lean_verdict": true,
+          "python_verdict": true,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": true,
+          "oracle_mc_5sigma": true,
+          "all_agree": true
+        },
+        {
+          "id": "bayes_zero_evidence_reject",
+          "category": "bayes_bug4_reject",
+          "lean_verdict": false,
+          "python_verdict": false,
+          "native_status": "skipped",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "quantum_ofps2_valid",
+          "category": "quantum_ofps_2x2",
+          "lean_verdict": true,
+          "python_verdict": true,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "quantum_ofps3_bezoutian_valid",
+          "category": "quantum_ofps_3x3_bezoutian",
+          "lean_verdict": true,
+          "python_verdict": true,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "exp_tail_geo_half_valid",
+          "category": "exp_tail_bezoutian",
+          "lean_verdict": true,
+          "python_verdict": true,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": true,
+          "oracle_mc_5sigma": true,
+          "all_agree": true
+        },
+        {
+          "id": "reject_bug1a_spurious_pole",
+          "category": "adversarial_reject",
+          "lean_verdict": false,
+          "python_verdict": false,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "reject_bug1b_unit_circle_pole",
+          "category": "adversarial_reject",
+          "lean_verdict": false,
+          "python_verdict": false,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "reject_osc_pole_inside",
+          "category": "adversarial_reject",
+          "lean_verdict": false,
+          "python_verdict": false,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "reject_bad_bezoutian_udut",
+          "category": "adversarial_reject",
+          "lean_verdict": false,
+          "python_verdict": false,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "reject_bad_dilation_radius",
+          "category": "adversarial_reject",
+          "lean_verdict": false,
+          "python_verdict": false,
+          "native_status": "skipped",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "reject_nonzero_bellman_residual",
+          "category": "adversarial_reject",
+          "lean_verdict": false,
+          "python_verdict": false,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "reject_unstable_quantum_ofps2",
+          "category": "adversarial_reject",
+          "lean_verdict": false,
+          "python_verdict": false,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        },
+        {
+          "id": "reject_tight_exp_tail_bound",
+          "category": "adversarial_reject",
+          "lean_verdict": false,
+          "python_verdict": false,
+          "native_status": "agree",
+          "series_parity": true,
+          "moments_parity": true,
+          "oracle_dp_parity": null,
+          "oracle_mc_5sigma": null,
+          "all_agree": true
+        }
+      ]
+    },
+    "canonical_24_benchmarks": {
+      "total_benchmarks": 24,
+      "passed_benchmarks": 24,
+      "all_passed": true,
+      "benchmarks": [
+        {
+          "id": "prodigy_01_geo_half",
+          "family": "prodigy_geometric",
+          "passed": true,
+          "details": {
+            "cert_kind": "jury_deg1",
+            "exact_mean": [
+              1,
+              1
+            ],
+            "dp_exact_match": true,
+            "mc_within_5sigma": true,
+            "mc_max_abs_prob_err": 0.002333
+          }
+        },
+        {
+          "id": "prodigy_02_geo_third",
+          "family": "prodigy_geometric",
+          "passed": true,
+          "details": {
+            "cert_kind": "jury_deg1",
+            "exact_mean": [
+              1,
+              2
+            ],
+            "dp_exact_match": true,
+            "mc_within_5sigma": true,
+            "mc_max_abs_prob_err": 0.0038
+          }
+        },
+        {
+          "id": "prodigy_03_geo_three_quarters",
+          "family": "prodigy_geometric",
+          "passed": true,
+          "details": {
+            "cert_kind": "jury_deg1",
+            "exact_mean": [
+              3,
+              1
+            ],
+            "dp_exact_match": true,
+            "mc_within_5sigma": true,
+            "mc_max_abs_prob_err": 0.004802
+          }
+        },
+        {
+          "id": "prodigy_04_geo_nine_tenths",
+          "family": "prodigy_geometric",
+          "passed": true,
+          "details": {
+            "cert_kind": "jury_deg1",
+            "exact_mean": [
+              9,
+              1
+            ],
+            "dp_exact_match": true,
+            "mc_within_5sigma": true,
+            "mc_max_abs_prob_err": 0.003267
+          }
+        },
+        {
+          "id": "prodigy_05_shifted_geo_s2",
+          "family": "prodigy_geometric",
+          "passed": true,
+          "details": {
+            "cert_kind": "jury_deg1",
+            "exact_mean": [
+              3,
+              1
+            ],
+            "dp_exact_match": true,
+            "mc_within_5sigma": true,
+            "mc_max_abs_prob_err": 0.003733
+          }
+        },
+        {
+          "id": "prodigy_06_shifted_geo_s5",
+          "family": "prodigy_geometric",
+          "passed": true,
+          "details": {
+            "cert_kind": "jury_deg1",
+            "exact_mean": [
+              17,
+              3
+            ],
+            "dp_exact_match": true,
+            "mc_within_5sigma": true,
+            "mc_max_abs_prob_err": 0.0044
+          }
+        },
+        {
+          "id": "prodigy_07_negbin_r2_half",
+          "family": "prodigy_negbin",
+          "passed": true,
+          "details": {
+            "cert_kind": "jury_deg2",
+            "exact_mean": [
+              2,
+              1
+            ],
+            "dp_exact_match": true,
+            "mc_within_5sigma": true,
+            "mc_max_abs_prob_err": 0.003008
+          }
+        },
+        {
+          "id": "prodigy_08_negbin_r3_half",
+          "family": "prodigy_negbin",
+          "passed": true,
+          "details": {
+            "cert_kind": "dilated_bezoutian",
+            "exact_mean": [
+              3,
+              1
+            ],
+            "dp_exact_match": true,
+            "mc_within_5sigma": true,
+            "mc_max_abs_prob_err": 0.005183
+          }
+        },
+        {
+          "id": "prodigy_09_stride2_geo",
+          "family": "prodigy_stride",
+          "passed": true,
+          "details": {
+            "cert_kind": "jury_deg2",
+            "exact_mean": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "prodigy_10_stride3_geo",
+          "family": "prodigy_stride",
+          "passed": true,
+          "details": {
+            "cert_kind": "dilated_bezoutian",
+            "exact_mean": [
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "id": "prodigy_11_bernoulli_geo_mixture",
+          "family": "prodigy_mixture",
+          "passed": true,
+          "details": {
+            "exact_mean": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "id": "prodigy_12_two_stage_asymmetric",
+          "family": "prodigy_composed",
+          "passed": true,
+          "details": {
+            "cert_kind": "dilated_bezoutian",
+            "exact_mean": [
+              13,
+              6
+            ]
+          }
+        },
+        {
+          "id": "signed_l1_13_osc_deg2_q4",
+          "family": "signed_l1_oscillating",
+          "passed": true,
+          "details": {
+            "cert_kind": "jury_deg2",
+            "first_negative_term_index": 3,
+            "first_negative_term": [
+              -3,
+              32
+            ],
+            "sum_at_1": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "signed_l1_14_osc_deg2_q9",
+          "family": "signed_l1_oscillating",
+          "passed": true,
+          "details": {
+            "cert_kind": "jury_deg2",
+            "first_negative_term_index": 2,
+            "first_negative_term": [
+              -8,
+              81
+            ],
+            "sum_at_1": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "signed_l1_15_osc_deg3_bezoutian",
+          "family": "signed_l1_oscillating",
+          "passed": true,
+          "details": {
+            "cert_kind": "dilated_bezoutian",
+            "first_negative_term_index": 2,
+            "first_negative_term": [
+              -3,
+              32
+            ],
+            "sum_at_1": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "signed_l1_16_osc_deg4_bezoutian",
+          "family": "signed_l1_oscillating",
+          "passed": true,
+          "details": {
+            "cert_kind": "dilated_bezoutian",
+            "first_negative_term_index": 5,
+            "first_negative_term": [
+              -11,
+              512
+            ],
+            "sum_at_1": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "kernel_17_refactored_all_inputs_equiv",
+          "family": "loop_kernel_equiv",
+          "passed": true,
+          "details": {
+            "equivalent": true,
+            "native_status": "agree"
+          }
+        },
+        {
+          "id": "kernel_18_bug3_pointwise0_separation",
+          "family": "loop_kernel_bug3",
+          "passed": true,
+          "details": {
+            "equivalent": false,
+            "counterexample": {
+              "u": "1/2",
+              "z": "0",
+              "K1": "1",
+              "K2": "2",
+              "source": "exact_grid"
+            }
+          }
+        },
+        {
+          "id": "bayes_19_geo_cond_ge2",
+          "family": "bayes_conditioning",
+          "passed": true,
+          "details": {
+            "posterior_mean": [
+              3,
+              1
+            ]
+          }
+        },
+        {
+          "id": "bayes_20_geo_cond_ge3",
+          "family": "bayes_conditioning",
+          "passed": true,
+          "details": {
+            "posterior_mean": [
+              5,
+              1
+            ]
+          }
+        },
+        {
+          "id": "quantum_21_ofps_2x2_complex_eig",
+          "family": "quantum_ofps",
+          "passed": true,
+          "details": {
+            "char_poly": [
+              [
+                1,
+                1
+              ],
+              [
+                -2,
+                3
+              ],
+              [
+                34,
+                225
+              ]
+            ]
+          }
+        },
+        {
+          "id": "quantum_22_ofps_2x2_damping",
+          "family": "quantum_ofps",
+          "passed": true,
+          "details": {
+            "char_poly": [
+              [
+                1,
+                1
+              ],
+              [
+                -5,
+                6
+              ],
+              [
+                11,
+                72
+              ]
+            ]
+          }
+        },
+        {
+          "id": "quantum_23_ofps_3x3_bezoutian",
+          "family": "quantum_ofps",
+          "passed": true,
+          "details": {
+            "char_poly": [
+              [
+                1,
+                1
+              ],
+              [
+                -1,
+                2
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                -1,
+                8
+              ]
+            ],
+            "cert_type": "quantum_ofps3"
+          }
+        },
+        {
+          "id": "tail_24_geo_09_exp_tail_vs_bug5",
+          "family": "exp_tail_vs_truncation",
+          "passed": true,
+          "details": {
+            "N": 20,
+            "certified_upper_bound_float": 0.685254,
+            "exact_tail_prob_float": 0.121577,
+            "naive_n10_dropped_mass_pct": 34.87,
+            "naive_n10_trunc_mean": 2.3751,
+            "exact_true_mean": 9.0
+          }
+        }
+      ]
+    }
+  },
+  "cohort_b": {
+    "cohort": "B",
+    "elapsed_ms": 70153.32,
+    "all_passed": true,
+    "channel1_connectome_audit": {
+      "strictly_read_only": true,
+      "external_writes": 0,
+      "total_chains": 4,
+      "certified_chains": 4,
+      "all_passed": true,
+      "chains": [
+        {
+          "id": "channel1_connectome_retry_backoff",
+          "modeled_system": "Connectome transient tool-call retry loop (p_retry=1/4, shift=1)",
+          "read_only": true,
+          "certified": true,
+          "exact_mean": [
+            4,
+            3
+          ],
+          "exact_variance": [
+            4,
+            9
+          ],
+          "tail_N": 12,
+          "certified_tail_bound_float": 0.01387322
+        },
+        {
+          "id": "channel1_hippo_adaptive_k_depth",
+          "modeled_system": "Hippo adaptive-K two-phase probe expansion (base=4, 2x Geom(2/5))",
+          "read_only": true,
+          "certified": true,
+          "exact_mean": [
+            16,
+            3
+          ],
+          "exact_variance": [
+            20,
+            9
+          ],
+          "tail_N": 16,
+          "certified_tail_bound_float": 0.01734153
+        },
+        {
+          "id": "channel1_rc_ev_2state_stopping",
+          "modeled_system": "rc ev 2-state adaptive probe stopping Markov chain",
+          "read_only": true,
+          "certified": true,
+          "char_poly": [
+            [
+              1,
+              1
+            ],
+            [
+              -9,
+              10
+            ],
+            [
+              9,
+              50
+            ]
+          ],
+          "exact_mean": [
+            27,
+            14
+          ],
+          "tail_N": 20,
+          "certified_tail_bound_float": 0.00153098
+        },
+        {
+          "id": "channel1_dred_3state_escalation",
+          "modeled_system": "DRed 3-state hierarchical verification escalation chain (deg-3 Bezoutian)",
+          "read_only": true,
+          "certified": true,
+          "char_poly": [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              -1,
+              8
+            ]
+          ],
+          "cert_type": "quantum_ofps3"
+        }
+      ]
+    },
+    "avx512_speedup_benchmark": {
+      "native_abi": 1,
+      "avx512f_enabled": true,
+      "trials": 9,
+      "warmup": 2,
+      "all_exact_match": true,
+      "workloads": [
+        {
+          "workload": "batch_bellman_deg15_x2000",
+          "batch_size": 2000,
+          "degree": 15,
+          "mismatches": 0,
+          "c_avx512_median_ms": 0.4243,
+          "c_avx512_iqr_ms": 0.0838,
+          "python_fraction_median_ms": 671.3745,
+          "python_fraction_iqr_ms": 48.3818,
+          "speedup_x": 1582.31,
+          "c_throughput_certs_per_sec": 4713645.7
+        },
+        {
+          "workload": "batch_bezoutian_deg3_x2000",
+          "batch_size": 2000,
+          "degree": 3,
+          "mismatches": 0,
+          "c_avx512_median_ms": 1.0304,
+          "c_avx512_iqr_ms": 0.2264,
+          "python_fraction_median_ms": 110.2554,
+          "python_fraction_iqr_ms": 14.1747,
+          "speedup_x": 107.0,
+          "c_throughput_certs_per_sec": 1940993.8
+        },
+        {
+          "workload": "poly_mul_deg63_x2000",
+          "batch_size": 2000,
+          "degree": 63,
+          "mismatches": 0,
+          "c_avx512_median_ms": 2.0094,
+          "c_avx512_iqr_ms": 0.038,
+          "python_fraction_median_ms": 5430.1485,
+          "python_fraction_iqr_ms": 218.7258,
+          "speedup_x": 2702.37,
+          "c_throughput_certs_per_sec": 995322.0
+        }
+      ]
+    }
+  },
+  "cohort_c": {
+    "cohort": "C",
+    "elapsed_ms": 301.74,
+    "all_passed": true,
+    "dred_scaling": {
+      "dag_32": {
+        "total_nodes": 32,
+        "full_scratch_median_ms": 8.3935,
+        "leaf_edit_delta": 1,
+        "leaf_edit_cache_hits": 31,
+        "leaf_edit_median_ms": 0.2461,
+        "leaf_edit_speedup_x": 34.11,
+        "leaf_audit_stale_count": 0,
+        "leaf_audit_closed_verified": true,
+        "branch_edit_delta": 4,
+        "branch_edit_cache_hits": 28,
+        "branch_edit_median_ms": 1.1611,
+        "branch_edit_speedup_x": 7.23,
+        "branch_audit_stale_count": 0,
+        "branch_audit_closed_verified": true,
+        "passed": true
+      },
+      "dag_64": {
+        "total_nodes": 64,
+        "full_scratch_median_ms": 14.0128,
+        "leaf_edit_delta": 1,
+        "leaf_edit_cache_hits": 63,
+        "leaf_edit_median_ms": 0.1852,
+        "leaf_edit_speedup_x": 75.66,
+        "leaf_audit_stale_count": 0,
+        "leaf_audit_closed_verified": true,
+        "branch_edit_delta": 4,
+        "branch_edit_cache_hits": 60,
+        "branch_edit_median_ms": 0.8294,
+        "branch_edit_speedup_x": 16.9,
+        "branch_audit_stale_count": 0,
+        "branch_audit_closed_verified": true,
+        "passed": true
+      }
+    },
+    "redteam_12_attacks": {
+      "total_attacks": 12,
+      "blocked_attacks": 12,
+      "all_blocked": true,
+      "attacks": [
+        {
+          "id": "ATK-01",
+          "description": "Spurious inside-disk all-positive Bellman fixed point 3z/(1-2z) (BUG1a)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "Denominator unit-disk zero-freeness failed: jury_deg1 failed (pole inside or on unit circle)",
+          "mcp_reason": "Denominator unit-disk zero-freeness failed: jury_deg1 failed (pole inside or on unit circle)"
+        },
+        {
+          "id": "ATK-02",
+          "description": "Unit-circle pole Q(z) = 1 - z claiming finite expected runtime (BUG1b)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "Failed to certify closed-unit-disk zero-freeness of denominator Q(z)",
+          "mcp_reason": "Failed to certify closed-unit-disk zero-freeness of denominator Q(z)"
+        },
+        {
+          "id": "ATK-03",
+          "description": "Complex conjugate roots +-i on unit circle (Q = 1 + z^2)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "Denominator unit-disk zero-freeness failed: jury_deg2 failed (pole inside or on unit circle)",
+          "mcp_reason": "Denominator unit-disk zero-freeness failed: jury_deg2 failed (pole inside or on unit circle)"
+        },
+        {
+          "id": "ATK-04",
+          "description": "Forged non-PD Bezoutian U D U^T witness (D_0 = 0)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "Denominator unit-disk zero-freeness failed: dilated_bezoutian U D U^T verification failed",
+          "mcp_reason": "Denominator unit-disk zero-freeness failed: dilated_bezoutian U D U^T verification failed"
+        },
+        {
+          "id": "ATK-05",
+          "description": "Unreduced common-factor fake cancellation hiding pole at z = 1/2",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "Denominator unit-disk zero-freeness failed: jury_deg2 failed (pole inside or on unit circle)",
+          "mcp_reason": "Denominator unit-disk zero-freeness failed: jury_deg2 failed (pole inside or on unit circle)"
+        },
+        {
+          "id": "ATK-06",
+          "description": "Invalid Bellman residual disguised by matching first 5 Taylor terms",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "Bellman algebraic residual A*P - B*Q is nonzero",
+          "mcp_reason": "Bellman algebraic residual A*P - B*Q is nonzero"
+        },
+        {
+          "id": "ATK-07",
+          "description": "Pointwise-at-0-only kernel equivalence divergence at x0=1 (BUG3)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "Loop kernels are NOT equivalent for all inputs (P1*Q2 != P2*Q1)",
+          "mcp_reason": "Loop kernels are NOT equivalent for all inputs (P1*Q2 != P2*Q1)"
+        },
+        {
+          "id": "ATK-08",
+          "description": "Zero-evidence Bayesian conditioning O_obs(1) = 0 (BUG4)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "Bayesian evidence O_obs(1) <= 0 (conditioning impossible)",
+          "mcp_reason": "Bayesian evidence O_obs(1) <= 0 (conditioning impossible)"
+        },
+        {
+          "id": "ATK-09",
+          "description": "Sub-normalized non-terminating mass O(1) = 1/2 < 1 claimed normalized",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "Self-verification failed: Normalization failed: P(1) != Q(1)",
+          "mcp_reason": "Self-verification failed: Normalization failed: P(1) != Q(1)"
+        },
+        {
+          "id": "ATK-10",
+          "description": "Classical-quantum OFPS loop with spectral radius 3/2 >= 1",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "det(I - z M) fails unit-disk Jury deg-2 stability",
+          "mcp_reason": "det(I - z M) fails unit-disk Jury deg-2 stability"
+        },
+        {
+          "id": "ATK-11",
+          "description": "Forged exponential tail bound with r = 1 <= 1 and under-reported O(r) (BUG5)",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "Dilation radius r must satisfy r > 1",
+          "mcp_reason": "Dilation radius r must satisfy r > 1"
+        },
+        {
+          "id": "ATK-12",
+          "description": "Tampered SHA-256 digest, unknown JSON key injection, and malicious Python AST injection",
+          "shim_blocked": true,
+          "mcp_blocked": true,
+          "blocked": true,
+          "shim_reason": "sha=Envelope SHA-256 tampering detected (claimed=000000000000..., actual=5e6c1801a6f2...); key=Envelope schema error: Unknown key(s) in envelope: ['injected_backdoor']; ast_blocked=True",
+          "mcp_reason": "sha=Envelope SHA-256 tampering detected (claimed=000000000000..., actual=5e6c1801a6f2...); key=Envelope schema error: Unknown key(s) in envelope: ['injected_backdoor']; ast=Unsupported AST statement: Expr; rpc_blocked=True"
+        }
+      ]
+    }
+  }
+}

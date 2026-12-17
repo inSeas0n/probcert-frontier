@@ -1,0 +1,36 @@
+{
+  "title": "ProbCert: Proof-Carrying Exact Probabilistic Loop Kernels, Signed Fixed-Point Inference, and Dilated Schur-Cohn-Bezoutian Certifier",
+  "version": "1.0.0",
+  "publication_date": "2026-12-16",
+  "upload_type": "software",
+  "description": "ProbCert v1.0.0: Proof-carrying exact probabilistic loop kernels, signed l1 fixed-point inference, arbitrary-degree dilated Schur-Cohn-Bezoutian U D U^T closed-unit-disk zero-freeness certificates, exact Bayesian conditioning, classical-quantum homogeneous OFPS determinant stability, and certified exponential tail bounds. Code is MIT licensed; Lean proof certificates and golden vectors are CC0-1.0. Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "probabilistic programming",
+    "formal verification",
+    "Lean 4",
+    "signed fixed points",
+    "Schur-Cohn-Bezoutian",
+    "probabilistic loop kernels",
+    "operator-valued generating functions",
+    "AVX-512"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/probcert-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

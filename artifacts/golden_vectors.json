@@ -1,0 +1,187 @@
+{
+  "schema_version": "probcert-golden-v1",
+  "lean_version": "4.37.0",
+  "count": 20,
+  "vectors": [
+    {
+      "id": "geo_half",
+      "category": "fixed_point_jury1",
+      "expected": true,
+      "lean_verdict": true,
+      "payload": {"cert_type": "fixed_point", "A": [[1, 1], [-1, 2]], "B": [[1, 2]], "P": [[1, 1]], "Q": [[2, 1], [-1, 1]], "zf": {"kind": "jury_deg1", "coeffs": [[2, 1], [-1, 1]]}, "require_norm": true},
+      "series": [[1, 2], [1, 4], [1, 8], [1, 16], [1, 32], [1, 64], [1, 128], [1, 256], [1, 512], [1, 1024], [1, 2048], [1, 4096]],
+      "moments": {"mean": [1, 1], "variance": [2, 1]}
+    },
+    {
+      "id": "geo_three_quarters",
+      "category": "fixed_point_jury1",
+      "expected": true,
+      "lean_verdict": true,
+      "payload": {"cert_type": "fixed_point", "A": [[1, 1], [-3, 4]], "B": [[1, 4]], "P": [[1, 1]], "Q": [[4, 1], [-3, 1]], "zf": {"kind": "jury_deg1", "coeffs": [[4, 1], [-3, 1]]}, "require_norm": true},
+      "series": [[1, 4], [3, 16], [9, 64], [27, 256], [81, 1024], [243, 4096], [729, 16384], [2187, 65536], [6561, 262144], [19683, 1048576]],
+      "moments": {"mean": [3, 1], "variance": [12, 1]}
+    },
+    {
+      "id": "negbin_r2_half",
+      "category": "fixed_point_factorized_mul",
+      "expected": true,
+      "lean_verdict": true,
+      "payload": {"cert_type": "fixed_point", "A": [[1, 1], [-1, 1], [1, 4]], "B": [[1, 4]], "P": [[1, 1]], "Q": [[4, 1], [-4, 1], [1, 1]], "zf": {"kind": "mul", "p1": [[2, 1], [-1, 1]], "p2": [[2, 1], [-1, 1]], "c1": {"kind": "jury_deg1", "coeffs": [[2, 1], [-1, 1]]}, "c2": {"kind": "jury_deg1", "coeffs": [[2, 1], [-1, 1]]}}, "require_norm": true},
+      "series": [[1, 4], [1, 4], [3, 16], [1, 8], [5, 64], [3, 64], [7, 256], [1, 64], [9, 1024], [5, 1024]],
+      "moments": {"mean": [2, 1], "variance": [4, 1]}
+    },
+    {
+      "id": "osc_signed_deg2",
+      "category": "signed_l1_oscillating_deg2",
+      "expected": true,
+      "lean_verdict": true,
+      "payload": {"cert_type": "fixed_point", "A": [[1, 1], [-1, 2], [1, 4]], "B": [[3, 4]], "P": [[3, 1]], "Q": [[4, 1], [-2, 1], [1, 1]], "zf": {"kind": "jury_deg2", "coeffs": [[4, 1], [-2, 1], [1, 1]]}, "require_norm": true},
+      "series": [[3, 4], [3, 8], [0, 1], [-3, 32], [-3, 64], [0, 1], [3, 256], [3, 512], [0, 1], [-3, 2048], [-3, 4096], [0, 1]],
+      "moments": {"mean": [0, 1], "variance": [-2, 3]}
+    },
+    {
+      "id": "osc_signed_deg3_bezoutian",
+      "category": "signed_l1_dilated_bezoutian_deg3",
+      "expected": true,
+      "lean_verdict": true,
+      "payload": {"cert_type": "fixed_point", "A": [[1, 1], [-1, 2], [1, 4], [-1, 8]], "B": [[5, 8]], "P": [[5, 1]], "Q": [[8, 1], [-4, 1], [2, 1], [-1, 1]], "zf": {"kind": "dilated_bezoutian", "degree": 3, "r": [3, 2], "scale": [8, 1], "U": [[[1, 1], [-12, 25], [144, 481]], [[0, 1], [1, 1], [-300, 481]], [[0, 1], [0, 1], [1, 1]]], "D": [[2359, 1], [1474375, 481], [3367, 1]]}, "require_norm": true},
+      "series": [[5, 8], [5, 16], [0, 1], [0, 1], [5, 128], [5, 256], [0, 1], [0, 1], [5, 2048], [5, 4096], [0, 1], [0, 1]],
+      "moments": {"mean": [3, 5], "variance": [34, 25]}
+    },
+    {
+      "id": "kernel_equiv_valid",
+      "category": "loop_kernel_equiv",
+      "expected": true,
+      "lean_verdict": true,
+      "payload": {"cert_type": "kernel_equiv", "K1": {"num": [[[1, 1], [-1, 1]]], "den": [[[2, 1], [-1, 1]]]}, "K2": {"num": [[[1, 1], [-1, 1]], [[1, 1], [-1, 1]]], "den": [[[2, 1], [-1, 1]], [[2, 1], [-1, 1]]]}},
+      "series": null,
+      "moments": null
+    },
+    {
+      "id": "kernel_equiv_bug3_reject",
+      "category": "loop_kernel_bug3_reject",
+      "expected": false,
+      "lean_verdict": false,
+      "payload": {"cert_type": "kernel_equiv", "K1": {"num": [[[1, 1]]], "den": [[[2, 1], [-1, 1]], [[0, 1], [-2, 1], [1, 1]]]}, "K2": {"num": [[[1, 1]]], "den": [[[2, 1], [-1, 1]], [[-2, 1], [1, 1]]]}},
+      "series": null,
+      "moments": null
+    },
+    {
+      "id": "bayes_cond_ge2",
+      "category": "bayes_posterior",
+      "expected": true,
+      "lean_verdict": true,
+      "payload": {"cert_type": "bayes_posterior", "P_obs": [[0, 1], [0, 1], [1, 1]], "Q_obs": [[4, 1], [-2, 1]], "P_post": [[0, 1], [0, 1], [1, 1]], "Q_post": [[2, 1], [-1, 1]], "zf_obs": {"kind": "jury_deg1", "coeffs": [[4, 1], [-2, 1]]}, "zf_post": {"kind": "jury_deg1", "coeffs": [[2, 1], [-1, 1]]}},
+      "series": [[0, 1], [0, 1], [1, 2], [1, 4], [1, 8], [1, 16], [1, 32], [1, 64], [1, 128], [1, 256]],
+      "moments": {"mean": [3, 1], "variance": [2, 1]}
+    },
+    {
+      "id": "bayes_zero_evidence_reject",
+      "category": "bayes_bug4_reject",
+      "expected": false,
+      "lean_verdict": false,
+      "payload": {"cert_type": "bayes_posterior", "P_obs": [[0, 1]], "Q_obs": [[2, 1], [-1, 1]], "P_post": [[0, 1]], "Q_post": [[2, 1], [-1, 1]], "zf_obs": {"kind": "jury_deg1", "coeffs": [[2, 1], [-1, 1]]}, "zf_post": {"kind": "jury_deg1", "coeffs": [[2, 1], [-1, 1]]}},
+      "series": null,
+      "moments": null
+    },
+    {
+      "id": "quantum_ofps2_valid",
+      "category": "quantum_ofps_2x2",
+      "expected": true,
+      "lean_verdict": true,
+      "payload": {"cert_type": "quantum_ofps2", "M": [[[1, 2], [1, 5]], [[-1, 5], [1, 3]]], "P_out": [[28, 75]], "require_norm": true},
+      "series": [[28, 75], [14, 45], [3073, 16875], [1771, 20250], [535297, 15187500], [205891, 18225000], [29116633, 13668750000], [-9179093, 16402500000], [-11152626863, 12301875000000], [-1889063113, 2952450000000]],
+      "moments": {"mean": [9, 8], "variance": [575, 448]}
+    },
+    {
+      "id": "quantum_ofps3_bezoutian_valid",
+      "category": "quantum_ofps_3x3_bezoutian",
+      "expected": true,
+      "lean_verdict": true,
+      "payload": {"cert_type": "quantum_ofps3", "M": [[[1, 2], [-1, 4], [1, 8]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]]], "r": [3, 2], "scale": [64, 1], "U": [[[1, 1], [-12, 25], [144, 481]], [[0, 1], [1, 1], [-300, 481]], [[0, 1], [0, 1], [1, 1]]], "D": [[2359, 1], [1474375, 481], [3367, 1]]},
+      "series": [[5, 8], [5, 16], [0, 1], [0, 1], [5, 128], [5, 256], [0, 1], [0, 1], [5, 2048], [5, 4096]],
+      "moments": {"mean": [3, 5], "variance": [34, 25]}
+    },
+    {
+      "id": "exp_tail_geo_half_valid",
+      "category": "exp_tail_bezoutian",
+      "expected": true,
+      "lean_verdict": true,
+      "payload": {"cert_type": "exp_tail", "P": [[1, 1]], "Q": [[2, 1], [-1, 1]], "degree": 1, "r": [3, 2], "scale": [2, 1], "U": [[[1, 1]]], "D": [[7, 1]], "N": 6, "bound": [128, 729]},
+      "series": [[1, 2], [1, 4], [1, 8], [1, 16], [1, 32], [1, 64], [1, 128], [1, 256]],
+      "moments": {"mean": [1, 1], "variance": [2, 1]}
+    },
+    {
+      "id": "reject_bug1a_spurious_pole",
+      "category": "adversarial_reject",
+      "expected": false,
+      "lean_verdict": false,
+      "payload": {"cert_type": "fixed_point", "A": [[-1, 3], [1, 1], [-2, 3]], "B": [[0, 1], [-1, 1], [1, 1]], "P": [[0, 1], [3, 1]], "Q": [[1, 1], [-2, 1]], "zf": {"kind": "jury_deg1", "coeffs": [[1, 1], [-2, 1]]}, "require_norm": false},
+      "series": null,
+      "moments": null
+    },
+    {
+      "id": "reject_bug1b_unit_circle_pole",
+      "category": "adversarial_reject",
+      "expected": false,
+      "lean_verdict": false,
+      "payload": {"cert_type": "fixed_point", "A": [[1, 1], [-1, 1]], "B": [[1, 1]], "P": [[1, 1]], "Q": [[1, 1], [-1, 1]], "zf": {"kind": "jury_deg1", "coeffs": [[1, 1], [-1, 1]]}, "require_norm": false},
+      "series": null,
+      "moments": null
+    },
+    {
+      "id": "reject_osc_pole_inside",
+      "category": "adversarial_reject",
+      "expected": false,
+      "lean_verdict": false,
+      "payload": {"cert_type": "fixed_point", "A": [[1, 1], [-1, 1], [2, 1]], "B": [[2, 1]], "P": [[2, 1]], "Q": [[1, 1], [-1, 1], [2, 1]], "zf": {"kind": "jury_deg2", "coeffs": [[1, 1], [-1, 1], [2, 1]]}, "require_norm": true},
+      "series": null,
+      "moments": null
+    },
+    {
+      "id": "reject_bad_bezoutian_udut",
+      "category": "adversarial_reject",
+      "expected": false,
+      "lean_verdict": false,
+      "payload": {"cert_type": "fixed_point", "A": [[1, 1], [-1, 2], [1, 4], [-1, 8]], "B": [[5, 8]], "P": [[5, 1]], "Q": [[8, 1], [-4, 1], [2, 1], [-1, 1]], "zf": {"kind": "dilated_bezoutian", "degree": 3, "r": [3, 2], "scale": [8, 1], "U": [[[1, 1], [-12, 25], [144, 481]], [[0, 1], [1, 1], [-300, 481]], [[0, 1], [0, 1], [1, 1]]], "D": [[2358, 1], [1474375, 481], [3367, 1]]}, "require_norm": true},
+      "series": null,
+      "moments": null
+    },
+    {
+      "id": "reject_bad_dilation_radius",
+      "category": "adversarial_reject",
+      "expected": false,
+      "lean_verdict": false,
+      "payload": {"cert_type": "fixed_point", "A": [[1, 1], [-1, 2], [1, 4], [-1, 8]], "B": [[5, 8]], "P": [[5, 1]], "Q": [[8, 1], [-4, 1], [2, 1], [-1, 1]], "zf": {"kind": "dilated_bezoutian", "degree": 3, "r": [1, 1], "scale": [8, 1], "U": [[[1, 1], [-12, 25], [144, 481]], [[0, 1], [1, 1], [-300, 481]], [[0, 1], [0, 1], [1, 1]]], "D": [[2359, 1], [1474375, 481], [3367, 1]]}, "require_norm": true},
+      "series": null,
+      "moments": null
+    },
+    {
+      "id": "reject_nonzero_bellman_residual",
+      "category": "adversarial_reject",
+      "expected": false,
+      "lean_verdict": false,
+      "payload": {"cert_type": "fixed_point", "A": [[1, 1], [-1, 2]], "B": [[1, 3]], "P": [[1, 1]], "Q": [[2, 1], [-1, 1]], "zf": {"kind": "jury_deg1", "coeffs": [[2, 1], [-1, 1]]}, "require_norm": true},
+      "series": null,
+      "moments": null
+    },
+    {
+      "id": "reject_unstable_quantum_ofps2",
+      "category": "adversarial_reject",
+      "expected": false,
+      "lean_verdict": false,
+      "payload": {"cert_type": "quantum_ofps2", "M": [[[3, 2], [0, 1]], [[0, 1], [1, 2]]], "P_out": [[1, 1]], "require_norm": false},
+      "series": null,
+      "moments": null
+    },
+    {
+      "id": "reject_tight_exp_tail_bound",
+      "category": "adversarial_reject",
+      "expected": false,
+      "lean_verdict": false,
+      "payload": {"cert_type": "exp_tail", "P": [[1, 1]], "Q": [[2, 1], [-1, 1]], "degree": 1, "r": [3, 2], "scale": [2, 1], "U": [[[1, 1]]], "D": [[7, 1]], "N": 6, "bound": [1, 1000]},
+      "series": null,
+      "moments": null
+    }
+  ]
+}

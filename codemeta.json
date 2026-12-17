@@ -1,0 +1,38 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "ProbCert: Proof-Carrying Exact Probabilistic Loop Kernels, Signed Fixed-Point Inference, and Dilated Schur-Cohn-Bezoutian Certifier",
+  "version": "1.0.0",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "description": "Proof-carrying exact probabilistic loop kernels, signed l1 fixed-point inference, arbitrary-degree dilated Schur-Cohn-Bezoutian U D U^T zero-freeness certificates, Bayesian conditioning, and classical-quantum homogeneous OFPS verification in Pure-Init Lean 4.37.0, C++20/AVX-512F, Z3, and Python.",
+  "codeRepository": "https://github.com/inSeas0n/probcert-frontier",
+  "url": "https://jordanendres.com",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "programmingLanguage": [
+    "Lean 4",
+    "C++20",
+    "Python"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com"
+    }
+  ],
+  "keywords": [
+    "probabilistic programming",
+    "formal verification",
+    "Lean 4",
+    "Schur-Cohn-Bezoutian",
+    "loop kernels",
+    "operator-valued generating functions",
+    "AVX-512"
+  ]
+}
