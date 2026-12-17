@@ -1,3 +1,15 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="probcert-frontier — Verified Results Overview" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
+
+<!-- fleet:constellation:start -->
+> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal & Tools](https://jordanendres.com/systems#math-abstract) · `E-Graphs, Data, Prob & Tools` · Related: [`safebarrier-av`](https://github.com/inSeas0n/safebarrier-av) · [`reltaylor-fp`](https://github.com/inSeas0n/reltaylor-fp) · [`dred-egglog`](https://github.com/inSeas0n/dred-egglog) · [`eqabscert-frontier`](https://github.com/inSeas0n/eqabscert-frontier) · [Agent Index](llms.txt) · [Full Catalog](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
+<!-- fleet:constellation:end -->
+
 # `ProbCert` (`v1.0.0`)
 
 **Proof-Carrying Exact Probabilistic Loop Kernels, Signed Fixed-Point Inference & Dilated Schur–Cohn–Bezoutian Certifier**
@@ -48,65 +60,14 @@ Given an untrusted rational backward-Cholesky factorization $H_{\tilde{Q}} = U D
 
 ---
 
-## 2. Architecture & Drop-In API
-
-```text
-probcert-frontier/
-├── lean/                      # 5-module Pure-Init Lean 4.37.0 tower + VerifyAxioms + EmitGoldenVectors + neg/ (10)
-├── proofs/symbolic/           # verify_probcert_z3.py (17/17 Z3 QF_NRA/QF_LIA SAT+UNSAT & BUG1a-BUG5 witnesses)
-├── csrc/                      # Zero-dep C++20/AVX-512F exact integer polynomial, Bezoutian, series & SHA-256 DLL
-├── src/probcert/              # ProbIR, poly, synthesizer, checker, kernel_equiv, quantum_ofps, dred_cache,
-│                              # oracle_sim, native_bridge, verify (4-way), shim, mcp_adapter (CLI + JSON-RPC 2.0)
-├── bench/                     # Cohorts A (parity + 24 bench), B (Channel-1 + AVX-512), C (DRed + 12 red-team)
-├── tests/                     # 19 pytest suites (Lean phase-0, Z3, 4-way parity, native DLL, DRed, MCP, red-team)
-└── artifacts/                 # golden_vectors.json + .sha256, build/probcert_core.dll, phase1_report.json
-```
-
-### Python Drop-In Shim
+## 2. Drop-In API, CLI & MCP Server
 
 ```python
-from fractions import Fraction
 import probcert
 
-# 1. Restricted safe AST inference (zero eval/exec) + certified exponential tail
-res = probcert.infer_exact(
-    "x = 1\nwhile flip(1, 4):\n    x += 1\n",
-    series_terms=12,
-    tail_N=12,
-)
-assert res["accepted"]
-assert probcert.verify_certificate(res["certificate"]).accepted
-
-# 2. Oscillating signed-l1 loop (beyond positivity baselines) via Dilated Bezoutian
-osc = probcert.infer_exact(
-    {
-        "name": "osc_deg3",
-        "A": [[1, 1], [-1, 2], [3, 8], [-1, 8]],
-        "B": [[3, 4]],
-        "require_norm": True,
-        "signed": True,
-    },
-    prefer_bezoutian=True,
-)
-assert osc["accepted"] and osc["series"][2] == [-3, 32]  # certified negative Taylor coeff!
-
-# 3. All-inputs second-order loop kernel equivalence (catches BUG3 pointwise-at-0 divergence)
-eq = probcert.verify_equivalence(
-    {"num": [[[1, 1]]], "den": [[[1, 1]], [[0, 1], [-1, 1]]]},
-    {"num": [[[1, 1]]], "den": [[[1, 1]], [[-1, 1]]]},
-)
-assert not eq.equivalent and eq.counterexample is not None
-
-# 4. Exact Bayesian posterior (fail-closed on O_obs(1) <= 0) & Classical-Quantum OFPS
-post = probcert.certify_posterior([0, 0, Fraction(1, 4)], [2, -1])
-qofps = probcert.certify_quantum_loop(
-    [[Fraction(1, 3), Fraction(1, 5)], [Fraction(-1, 5), Fraction(1, 3)]],
-    p_out=[Fraction(109, 225)],
-    require_norm=True,
-)
+res = probcert.infer_exact("x = 1\nwhile flip(1, 4):\n    x += 1\n", series_terms=12, tail_N=12)
+assert res["accepted"] and probcert.verify_certificate(res["certificate"]).accepted
 ```
-
-### Zero-Dep CLI & Stdio MCP JSON-RPC 2.0 Server
 
 ```bash
 uv run probcert golden-parity
@@ -114,70 +75,38 @@ uv run probcert infer "x = 0\nwhile flip(1, 2):\n    x += 1\n" --python
 uv run probcert serve-mcp
 ```
 
-Exposes 5 fail-closed MCP tools (`probcert_verify`, `probcert_infer`, `probcert_equiv`, `probcert_bayes`, `probcert_quantum`) with strict `additionalProperties: false`, 1 MiB payload DoS guards, and canonical SHA-256 envelope checks.
+Exposes 5 fail-closed JSON-RPC 2.0 MCP tools (`probcert_verify`, `probcert_infer`, `probcert_equiv`, `probcert_bayes`, `probcert_quantum`) with strict `additionalProperties: false`, 1 MiB payload DoS guards, and canonical SHA-256 checks. See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for the directory layout and oscillating signed-$\ell^1$, loop-kernel equivalence, Bayesian posterior, and quantum OFPS examples.
 
 ---
 
 ## 3. Verified Results & Benchmarks
 
-All measurements collected at strictly `0 B` GPU (`CUDA_VISIBLE_DEVICES=-1`, Ollama `size_vram == 0`) on AMD Ryzen 7 9800X3D (Windows x64, AVX-512F enabled, MSVC VS 2022 `/O2 /arch:AVX512 /fp:precise /std:c++20`), recorded in [`artifacts/phase1_report.json`](artifacts/phase1_report.json).
-
-### Gate Summary
+All measurements collected at `0 B` GPU (`CUDA_VISIBLE_DEVICES=-1`) on AMD Ryzen 7 9800X3D (Windows x64, AVX-512F, MSVC VS 2022), recorded in [`artifacts/phase1_report.json`](artifacts/phase1_report.json).
 
 | Verification Gate | Verified Result |
 | :--- | :--- |
-| **Pure-`Init` Lean `4.37.0` Proof Tower** | `5/5` modules built (`-DwarningAsError=true`), `78` audited symbols (`18` core `0`-`Classical.choice` defs + `60` theorems), `0` `sorryAx`, `0` Mathlib, `10/10` `lean/neg/` controls fail on kernel elaboration (`rc = 1`). |
-| **Z3 Symbolic Suite (`verify_probcert_z3.py`)** | `17 / 17` PASS (`PC1a`–`PC5` paired `SAT` + `UNSAT`, `BUG1a`–`BUG5` concrete root & kernel separation witnesses). |
-| **Cohort A — 4-Way Golden-Vector Parity** | `20 / 20` bit-for-bit across Lean `4.37.0` ↔ C++20/AVX-512F DLL ↔ Python `Fraction` ↔ Live Exact Forward-DP + 20,000-sample MC; 3-way FIPS 180-4 SHA-256 match (`90263dcbdbbbad2d2c8eec5c6c600365cfccfc4df9a605b9d1481ebd787bf058`). |
-| **Cohort A — Canonical Benchmarks** | `24 / 24` PASS (`12` Prodigy loops, `4` oscillating signed $\ell^1$ deg-2/3/4 loops with verified negative Taylor terms, `2` loop-kernel equivalence & `BUG3`, `2` Bayesian posteriors, `3` `2×2`/`3×3` quantum OFPS, `1` `PC5` exponential tail vs `BUG5` 34.87% truncation bias). |
-| **Cohort B — Channel-1 Read-Only Markov Audit** | `4 / 4` modeled Connectome retry, Hippo adaptive-K, `rc ev` 2-state stopping, and 3-state DRed escalation chains certified (`0` external writes). |
-| **Cohort C — Adversarial Red-Team Matrix** | `12 / 12` attacks (`ATK-01`..`ATK-12`) blocked fail-closed across **both** Python shims and CLI/MCP JSON-RPC adapter. |
-| **Test & Static Hygiene Suite** | `19 / 19` `pytest` passed, `ruff check .` clean (`0`), `ty check` clean (`0`). |
+| **Pure-`Init` Lean `4.37.0`** | `5/5` modules (`-DwarningAsError=true`), `78` audited symbols (`18` constructive defs + `60` theorems), `0` `sorryAx`, `0` Mathlib, `10/10` `lean/neg/` controls fail (`rc = 1`). |
+| **Z3 Symbolic Suite** | `17 / 17` PASS (`PC1a`–`PC5` SAT+UNSAT, `BUG1a`–`BUG5` concrete root & kernel separation witnesses). |
+| **4-Way Golden Parity** | `20 / 20` bit-exact across Lean ↔ C++20/AVX-512F ↔ Python `Fraction` ↔ Forward-DP + 20k MC; 3-way SHA-256 match. |
+| **Canonical & Channel-1** | `24 / 24` benchmarks PASS (`12` Prodigy, `4` oscillating signed $\ell^1$, `2` kernel equiv, `2` Bayesian, `3` quantum OFPS, `1` `PC5` tail) + `4 / 4` read-only Markov chains. |
+| **Red-Team & Hygiene** | `12 / 12` attacks blocked fail-closed (Python + CLI/MCP); `19 / 19` `pytest`, `0` `ruff`, `0` `ty`. |
 
-### Cohort B — Quiescent C++20 / AVX-512F Native Checker vs. Pure-Python `Fraction` (Median of 9 Interleaved Trials)
-
-| Workload | Batch / Deg | C++20 / AVX-512F Median (IQR) | Python `Fraction` Median (IQR) | Speedup | Throughput | Mismatches |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `batch_bellman_deg15_x2000` | `2000` / `d=15` | `0.4243 ms` (`0.0838`) | `671.3745 ms` (`48.3818`) | **`1,582.31×`** | `4.71M certs/s` | `0` |
-| `batch_bezoutian_deg3_x2000` | `2000` / `d=3` | `1.0304 ms` (`0.2264`) | `110.2554 ms` (`14.1747`) | **`107.00×`** | `1.94M certs/s` | `0` |
-| `poly_mul_deg63_x2000` | `2000` / `d=63` | `2.0094 ms` (`0.0380`) | `5,430.1485 ms` (`218.7258`) | **`2,702.37×`** | `995.3k ops/s` | `0` |
-
-### Cohort C — Incremental `DRed` Loop-DAG Re-Certification Scaling (`0` Stale Certificates)
-
-| Loop-DAG Size | Full Scratch Median | Leaf Edit (`delta = 1`) | Leaf Speedup | Branch Root Edit (`delta = 4`) | Branch Speedup | Stale Certs (vs. Scratch SHA-256) |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`32` loops** | `8.3935 ms` | `0.2461 ms` (`31` cache hits) | **`34.11×`** | `1.1611 ms` (`28` cache hits) | **`7.23×`** | **`0`** |
-| **`64` loops** | `14.0128 ms` | `0.1852 ms` (`63` cache hits) | **`75.66×`** | `0.8294 ms` (`60` cache hits) | **`16.90×`** | **`0`** |
+- **C++20 / AVX-512F Native Checker (`0` mismatches):** `1,582.31×` on `batch_bellman_deg15_x2000` (`4.71M certs/s`), `107.00×` on `batch_bezoutian_deg3_x2000` (`1.94M certs/s`), `2,702.37×` on `poly_mul_deg63_x2000`.
+- **Incremental `DRed` Loop-DAG Re-Certification (`0` stale certs):** `34.11×` (`32` loops) to **`75.66×`** (`64` loops) leaf-edit speedup; full tables & build commands in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
 ---
 
-## 4. Reproducing From Scratch
+## 4. Quick Reproduction
 
-Run Lean commands **sequentially** (`concurrency = 1`) so `VerifyAxioms.lean` never reads partially written `.olean` files.
-
-```powershell
-# 0. Strict 0 B GPU environment
-$env:CUDA_VISIBLE_DEVICES = '-1'
-$env:PYTHONUTF8 = '1'
-
-# 1. Python environment
+```bash
+export CUDA_VISIBLE_DEVICES=-1 PYTHONUTF8=1
 uv sync --locked
-
-# 2. Pure-Init Lean 4.37.0 build, axiom audit, and golden-vector emission (sequential)
-lake -d lean build
-lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean
-lake -d lean env lean -D warningAsError=true -D warn.sorry=true --run lean/EmitGoldenVectors.lean
-
-# 3. Compile zero-dep C++20/AVX-512F checker DLL (Windows MSVC VS 2022 BuildTools)
-cmd /c '"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul && cl /nologo /O2 /arch:AVX512 /fp:precise /std:c++20 /LD /W3 csrc\probcert_core.cpp /Fe:artifacts\build\probcert_core.dll'
-
-# 4. Run Z3 symbolic suite, all 3 benchmark cohorts, tests, and linters
+lake -d lean build && lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean
 uv run --no-sync python proofs/symbolic/verify_probcert_z3.py
-uv run --no-sync python -m bench.run_all_cohorts
 uv run --no-sync pytest -v
-uv run --no-sync ruff check .
-uv run --no-sync ty check
 ```
+
+See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for the native C++20 build flags and full 3-cohort harness.
 
 ---
 
@@ -196,5 +125,5 @@ uv run --no-sync ty check
 - **Proof Certificates & Golden Vectors License:** [CC0-1.0 Public Domain Dedication](LICENSE-DATA-CC0)
 - **Author:** Jordan D. Endres (Independent Researcher · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X) · [jordanendres.com](https://jordanendres.com) · `jdendres93@gmail.com`)
 - **AI Assistance:** Built and formally verified with AI engineering assistance from **Gemini 4 Neon xHigh**; all mathematical theorems, Lean `4.37.0` proofs, Z3 symbolic checks, C++20/AVX-512F kernels, and 4-way differential parity invariants were mechanically verified by the Lean kernel, Z3, MSVC, and pytest.
-- **Non-Affiliation Disclaimer:** This is independent research by Jordan D. Endres and is not affiliated with, sponsored by, or endorsed by Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+- **Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
 - **Citation:** See [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json).

@@ -4,11 +4,20 @@
 #include <cstdint>
 #include <cstring>
 #include <immintrin.h>
+#ifdef _MSC_VER
 #include <intrin.h>
+#pragma fp_contract(off)
+#else
+#pragma STDC FP_CONTRACT OFF
+#endif
 #include <limits>
 #include <vector>
 
-#pragma fp_contract(off)
+#if defined(_MSC_VER) || (defined(__AVX512F__) && defined(__AVX512DQ__))
+#define PROBCERT_COMPILE_AVX512 1
+#else
+#define PROBCERT_COMPILE_AVX512 0
+#endif
 
 namespace {
 
@@ -46,6 +55,7 @@ static inline bool i128_lt(I128 a, I128 b) noexcept {
 }
 
 static inline bool i128_add_checked(I128 a, I128 b, I128& out) noexcept {
+#ifdef _MSC_VER
     uint64_t lo = 0;
     unsigned char carry = _addcarry_u64(0, a.lo, b.lo, &lo);
     uint64_t ahi_u = static_cast<uint64_t>(a.hi);
@@ -53,6 +63,13 @@ static inline bool i128_add_checked(I128 a, I128 b, I128& out) noexcept {
     uint64_t hi_u = 0;
     _addcarry_u64(carry, ahi_u, bhi_u, &hi_u);
     int64_t hi = static_cast<int64_t>(hi_u);
+#else
+    unsigned __int128 ua = (static_cast<unsigned __int128>(static_cast<uint64_t>(a.hi)) << 64) | a.lo;
+    unsigned __int128 ub = (static_cast<unsigned __int128>(static_cast<uint64_t>(b.hi)) << 64) | b.lo;
+    unsigned __int128 us = ua + ub;
+    uint64_t lo = static_cast<uint64_t>(us);
+    int64_t hi = static_cast<int64_t>(static_cast<uint64_t>(us >> 64));
+#endif
     // Signed overflow iff a.hi and b.hi have same sign and result has opposite sign
     if ((a.hi >= 0 && b.hi >= 0 && hi < 0) || (a.hi < 0 && b.hi < 0 && hi >= 0)) {
         return false;
@@ -66,6 +83,7 @@ static inline bool i128_neg_checked(I128 a, I128& out) noexcept {
     if (a.hi == std::numeric_limits<int64_t>::min() && a.lo == 0) {
         return false;
     }
+#ifdef _MSC_VER
     uint64_t lo = ~a.lo;
     uint64_t hi_u = ~static_cast<uint64_t>(a.hi);
     uint64_t lo_res = 0;
@@ -73,6 +91,11 @@ static inline bool i128_neg_checked(I128 a, I128& out) noexcept {
     uint64_t hi_res = 0;
     _addcarry_u64(c, hi_u, 0ULL, &hi_res);
     out = I128{lo_res, static_cast<int64_t>(hi_res)};
+#else
+    unsigned __int128 ua = (static_cast<unsigned __int128>(static_cast<uint64_t>(a.hi)) << 64) | a.lo;
+    unsigned __int128 neg = ~ua + static_cast<unsigned __int128>(1);
+    out = I128{static_cast<uint64_t>(neg), static_cast<int64_t>(static_cast<uint64_t>(neg >> 64))};
+#endif
     return true;
 }
 
@@ -89,9 +112,15 @@ static inline bool i128_sub_checked(I128 a, I128 b, I128& out) noexcept {
 }
 
 static inline I128 i128_mul_i64(int64_t a, int64_t b) noexcept {
+#ifdef _MSC_VER
     int64_t hi = 0;
     int64_t lo_s = _mul128(a, b, &hi);
     return I128{static_cast<uint64_t>(lo_s), hi};
+#else
+    __int128 p = static_cast<__int128>(a) * static_cast<__int128>(b);
+    unsigned __int128 up = static_cast<unsigned __int128>(p);
+    return I128{static_cast<uint64_t>(up), static_cast<int64_t>(static_cast<uint64_t>(up >> 64))};
+#endif
 }
 
 static inline bool i128_to_i64(I128 x, int64_t& out) noexcept {
@@ -201,6 +230,7 @@ static inline bool rat_div(Rat64 a, Rat64 b, Rat64& out) noexcept {
  * CPUID detection for AVX-512F + AVX-512DQ (required for _mm512_mullo_epi64)
  * ------------------------------------------------------------------------- */
 static bool detect_avx512f_dq() noexcept {
+#if defined(_MSC_VER)
     int cpuInfo[4] = {0, 0, 0, 0};
     __cpuid(cpuInfo, 0);
     if (cpuInfo[0] < 7) return false;
@@ -214,6 +244,11 @@ static bool detect_avx512f_dq() noexcept {
     const bool avx512f = (cpuInfo[1] & (1 << 16)) != 0;
     const bool avx512dq = (cpuInfo[1] & (1 << 17)) != 0;
     return avx512f && avx512dq;
+#elif PROBCERT_COMPILE_AVX512 && (defined(__GNUC__) || defined(__clang__))
+    return __builtin_cpu_supports("avx512f") && __builtin_cpu_supports("avx512dq");
+#else
+    return false;
+#endif
 }
 
 static uint64_t max_abs_i64(const int64_t* arr, int32_t n) noexcept {
@@ -230,14 +265,22 @@ static uint64_t max_abs_i64(const int64_t* arr, int32_t n) noexcept {
 static bool safe_for_i64_simd_conv(uint64_t maxA, uint64_t maxB, int32_t minLen) noexcept {
     if (maxA == 0 || maxB == 0 || minLen <= 0) return true;
     // Check maxA * maxB * minLen < 2^62 using 128-bit unsigned product
+#ifdef _MSC_VER
     uint64_t hi = 0;
     uint64_t lo = _umul128(maxA, maxB, &hi);
     if (hi != 0) return false;
     uint64_t hi2 = 0;
     uint64_t lo2 = _umul128(lo, static_cast<uint64_t>(minLen), &hi2);
     return hi2 == 0 && lo2 < (1ULL << 62);
+#else
+    unsigned __int128 p1 = static_cast<unsigned __int128>(maxA) * static_cast<unsigned __int128>(maxB);
+    if ((p1 >> 64) != 0) return false;
+    unsigned __int128 p2 = p1 * static_cast<unsigned __int128>(static_cast<uint64_t>(minLen));
+    return (p2 >> 64) == 0 && static_cast<uint64_t>(p2) < (1ULL << 62);
+#endif
 }
 
+#if PROBCERT_COMPILE_AVX512
 /* AVX-512F/DQ 8-wide 64-bit exact polynomial convolution with masked tails. */
 static void poly_mul_avx512_fast(
     const int64_t* a, int32_t na,
@@ -269,6 +312,7 @@ static void poly_mul_avx512_fast(
         }
     }
 }
+#endif
 
 /* Exact checked 128-bit polynomial convolution fallback (fails closed on int64 overflow). */
 static int32_t poly_mul_checked_i128(
@@ -302,6 +346,7 @@ static int32_t poly_mul_checked_i128(
 static bool poly_equal_i64(const int64_t* x, int32_t nx, const int64_t* y, int32_t ny, bool use_avx512) noexcept {
     const int32_t common = (nx < ny) ? nx : ny;
     int32_t i = 0;
+#if PROBCERT_COMPILE_AVX512
     if (use_avx512) {
         for (; i + 8 <= common; i += 8) {
             const __m512i vx = _mm512_loadu_si512(reinterpret_cast<const __m512i*>(x + i));
@@ -309,6 +354,9 @@ static bool poly_equal_i64(const int64_t* x, int32_t nx, const int64_t* y, int32
             if (_mm512_cmpneq_epi64_mask(vx, vy) != 0) return false;
         }
     }
+#else
+    (void)use_avx512;
+#endif
     for (; i < common; ++i) {
         if (x[i] != y[i]) return false;
     }
@@ -387,6 +435,7 @@ PROBCERT_API int32_t probcert_poly_mul_i64(
     if (!a || !b || !out || na <= 0 || nb <= 0) {
         return PROBCERT_ERR_INVALID_ARG;
     }
+#if PROBCERT_COMPILE_AVX512
     const uint64_t maxA = max_abs_i64(a, na);
     const uint64_t maxB = max_abs_i64(b, nb);
     const int32_t minLen = (na < nb) ? na : nb;
@@ -394,6 +443,7 @@ PROBCERT_API int32_t probcert_poly_mul_i64(
         poly_mul_avx512_fast(a, na, b, nb, out);
         return PROBCERT_OK;
     }
+#endif
     return poly_mul_checked_i128(a, na, b, nb, out);
 }
 
@@ -490,11 +540,13 @@ PROBCERT_API int32_t probcert_bezoutian_matrix_i64(
     // Check if AVX-512 fast path is overflow-safe for all products c[p]*c[q]
     const uint64_t maxC = max_abs_i64(c, d + 1);
     const bool simd_safe = probcert_has_avx512f() && safe_for_i64_simd_conv(maxC, maxC, 2 * d);
+    (void)simd_safe;
 
     for (int32_t i = 0; i < d; ++i) {
         for (int32_t j = i; j < d; ++j) {
             const int32_t m = i; // since i <= j
             int64_t val = 0;
+#if PROBCERT_COMPILE_AVX512
             if (simd_safe && m >= 7) {
                 __m512i vsum = _mm512_setzero_si512();
                 int32_t k = 0;
@@ -520,7 +572,9 @@ PROBCERT_API int32_t probcert_bezoutian_matrix_i64(
                 for (; k <= m; ++k) {
                     val += c[i - k] * c[j - k] - c[d - i + k] * c[d - j + k];
                 }
-            } else {
+            } else
+#endif
+            {
                 I128 acc{0, 0};
                 for (int32_t k = 0; k <= m; ++k) {
                     I128 p1 = i128_mul_i64(c[i - k], c[j - k]);

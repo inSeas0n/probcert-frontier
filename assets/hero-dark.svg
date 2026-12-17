@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 418" width="900" height="418" role="img" aria-labelledby="pcert-hero-dark-t pcert-hero-dark-d">
+  <title id="pcert-hero-dark-t">ProbCert: Probabilistic Loops</title>
+  <desc id="pcert-hero-dark-d">Signed l1 Fixed Points, Dilated Schur-Cohn-Bezoutian Certifier &amp; Quantum OFPS</desc>
+  <defs>
+    <linearGradient id="pcert-hero-dark-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4C96FF"/>
+      <stop offset="20%" stop-color="#A8A7FF"/>
+      <stop offset="44%" stop-color="#FF62A1"/>
+      <stop offset="58%" stop-color="#FF595E"/>
+      <stop offset="76%" stop-color="#FFD22E"/>
+      <stop offset="90%" stop-color="#1CD173"/>
+      <stop offset="100%" stop-color="#79C7FF"/>
+    </linearGradient>
+    <clipPath id="pcert-hero-dark-card-clip">
+      <rect x="8" y="8" width="884" height="402" rx="20"/>
+    </clipPath>
+    <radialGradient id="pcert-hero-dark-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#8D8BFF" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#8D8BFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#8D8BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pcert-hero-dark-emb-bg" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#272011"/>
+      <stop offset="58%" stop-color="#141319"/>
+      <stop offset="100%" stop-color="#090A0F"/>
+    </radialGradient>
+    <linearGradient id="pcert-hero-dark-emb-cell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD22E" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#4C96FF" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="884" height="402" rx="20" fill="#141619" stroke="#2C313C" stroke-width="1.2"/>
+  <g clip-path="url(#pcert-hero-dark-card-clip)">
+    <rect x="8" y="8" width="884" height="402" fill="url(#pcert-hero-dark-glow)"/>
+    <rect x="8" y="8" width="884" height="4" fill="url(#pcert-hero-dark-crown)"/>
+  </g>
+  <g>
+    <circle cx="104.0" cy="112.0" r="66.0" fill="url(#pcert-hero-dark-emb-bg)" stroke="#6B561B" stroke-width="2.5"/>
+    <polygon points="164.2,122.5 144.9,132.9 125.5,122.5 125.5,101.5 144.9,91.1 164.2,101.5" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="144.9" cy="112.0" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="143.8,154.6 124.4,165.0 105.1,154.6 105.1,133.6 124.4,123.2 143.8,133.6" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="124.4" cy="144.1" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="102.9,154.6 83.6,165.0 64.2,154.6 64.2,133.6 83.6,123.2 102.9,133.6" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="83.6" cy="144.1" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="82.5,122.5 63.1,132.9 43.8,122.5 43.8,101.5 63.1,91.1 82.5,101.5" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="63.1" cy="112.0" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="102.9,90.4 83.6,100.8 64.2,90.4 64.2,69.4 83.6,59.0 102.9,69.4" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="83.6" cy="79.9" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="143.8,90.4 124.4,100.8 105.1,90.4 105.1,69.4 124.4,59.0 143.8,69.4" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="124.4" cy="79.9" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="129.3,124.8 104.0,137.7 78.7,124.8 78.7,99.2 104.0,86.3 129.3,99.2" fill="url(#pcert-hero-dark-emb-cell)" stroke="#FFD22E" stroke-width="2.2"/>
+    <line x1="61.8" y1="112.0" x2="146.2" y2="112.0" stroke="#FFE074" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="61.8" cy="112.0" r="3.8" fill="#FFD22E"/>
+    <circle cx="146.2" cy="112.0" r="3.8" fill="#FFD22E"/>
+    <circle cx="104.0" cy="112.0" r="5.5" fill="#FFFFFF"/>
+  </g>
+  <g transform="translate(208.0,50.0)">
+    <path d="M 0 -8.0 A 8.0 8.0 0 0 1 8.0 0" fill="none" stroke="#4285F4" stroke-width="3.4"/>
+    <path d="M 8.0 0 A 8.0 8.0 0 0 1 0 8.0" fill="none" stroke="#EA4335" stroke-width="3.4"/>
+    <path d="M 0 8.0 A 8.0 8.0 0 0 1 -8.0 0" fill="none" stroke="#FBBC04" stroke-width="3.4"/>
+    <path d="M -8.0 0 A 8.0 8.0 0 0 1 0 -8.0" fill="none" stroke="#34A853" stroke-width="3.4"/>
+    <circle cx="0" cy="0" r="3.7" fill="#141619"/>
+  </g>
+  <text x="226" y="55.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.6" font-weight="700" letter-spacing="0.35" fill="#BCB9FF">PURE-INIT LEAN 4.37.0 + Z3 + AVX-512F · v1.0.0 · 0 B GPU</text>
+  <text x="198" y="106" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="33.5" font-weight="800" letter-spacing="-0.6" fill="#F0F2F5">ProbCert: Probabilistic Loops</text>
+  <text x="198" y="137" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.0" font-weight="500" fill="#C7CDD6">Signed l<tspan baseline-shift="super" font-size="72%">1</tspan> Fixed Points, Dilated</text>
+  <text x="198" y="170" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.0" font-weight="500" fill="#C7CDD6">Schur-Cohn-Bezoutian Certifier &amp; Quantum OFPS</text>
+  <g transform="translate(32.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#424087" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#8D8BFF"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">210 Lean + 10 Neg</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#BCB9FF">78 audited · 0 sorry · 0 Mathlib</text>
+  </g>
+  <g transform="translate(458.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#2E4E80" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#4C96FF"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">2,702× AVX-512 Poly</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#8EBCFF">1,582× Bellman · 75.7× DRed</text>
+  </g>
+  <g transform="translate(32.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#245E46" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#1CD173"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">20/20 4-Way Parity</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#6FE8B0">17/17 Z3 · 24/24 canonical suite</text>
+  </g>
+  <g transform="translate(458.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#6B561B" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#FFD22E"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">12/12 Red-Team</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#FFE074">Exact Bayes + OFPS · CLI/MCP</text>
+  </g>
+</svg>
