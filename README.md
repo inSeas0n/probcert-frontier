@@ -75,7 +75,7 @@ uv run probcert infer "x = 0\nwhile flip(1, 2):\n    x += 1\n" --python
 uv run probcert serve-mcp
 ```
 
-Exposes 5 fail-closed JSON-RPC 2.0 MCP tools (`probcert_verify`, `probcert_infer`, `probcert_equiv`, `probcert_bayes`, `probcert_quantum`) with strict `additionalProperties: false`, 1 MiB payload DoS guards, and canonical SHA-256 checks. See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for the directory layout and oscillating signed-$\ell^1$, loop-kernel equivalence, Bayesian posterior, and quantum OFPS examples.
+Exposes 5 fail-closed JSON-RPC 2.0 MCP tools (`probcert_verify`, `probcert_infer`, `probcert_equiv`, `probcert_bayes`, `probcert_quantum`) with strict `additionalProperties: false`, 1 MiB payload DoS guards, and canonical SHA-256 checks. See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for the directory layout and oscillating signed-$`\ell^1`$, loop-kernel equivalence, Bayesian posterior, and quantum OFPS examples.
 
 ---
 
