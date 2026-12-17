@@ -20,6 +20,7 @@
 [![Red-Team Fail-Closed](https://img.shields.io/badge/Red--Team-12%2F12_Blocked-7c3aed)](#3-verified-results--benchmarks)
 [![License: MIT + CC0-1.0](https://img.shields.io/badge/License-MIT_%2B_CC0--1.0-5f6368)](#6-license-citation--authorship)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25314332.svg)](https://doi.org/10.5281/zenodo.25314332)
 `ProbCert` is a standalone, zero-TCB, CPU-only (`0 B` GPU) proof-carrying verifier and inference engine for unbounded discrete probabilistic loops, second-order probabilistic loop kernels, exact Bayesian conditioning, and classical–quantum homogeneous operator-valued formal power series (OFPS).
 
 Rather than stalling on the open **Positivity Problem** for linear recurrence sequences or trusting floating-point truncation/MCMC, `ProbCert` shifts to **signed $\ell^1$ occupation fixed points** certified by **arbitrary-degree dilated Schur–Cohn–Bezoutian $U D U^T$ closed-unit-disk zero-freeness certificates** in Pure-`Init` Lean `4.37.0` (`0` Mathlib, `0` `sorryAx`, `0` `native_decide`, `0` `bv_decide`, `0` `grind`, `0` `Classical.choice` on the constructive decidable checker core), cross-verified bit-for-bit across four independent execution oracles:

@@ -34,5 +34,6 @@
     "loop kernels",
     "operator-valued generating functions",
     "AVX-512"
-  ]
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.25314332"
 }
