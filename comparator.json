@@ -1,0 +1,68 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "ProbCert",
+  "theorem_names": [
+    "ProbCert.bellman_residual_sound",
+    "ProbCert.signed_l1_contraction_uniqueness",
+    "ProbCert.pc1b_oscillating_signed_negative_coeff",
+    "ProbCert.bug1a_spurious_positive_pole_witness",
+    "ProbCert.bug1b_unit_circle_pole_witness",
+    "ProbCert.unit_disk_zero_free_mul",
+    "ProbCert.jury_deg1_unit_disk_zero_free",
+    "ProbCert.jury_deg2_unit_disk_zero_free",
+    "ProbCert.schur_cohn_bezoutian_identity",
+    "ProbCert.bezoutian_udut_quadratic_lower_bound",
+    "ProbCert.checkDilatedBezoutian_lower_bound",
+    "ProbCert.checkDilatedBezoutian_unit_disk_zero_free",
+    "ProbCert.polydisk_diag_dom_zero_free",
+    "ProbCert.composeKernelRat_eval_eq_sum",
+    "ProbCert.kernel_equiv_all_inputs_sound",
+    "ProbCert.bug3_pointwise_vs_all_inputs_separation",
+    "ProbCert.bayes_posterior_normalized",
+    "ProbCert.bayes_posterior_pointwise",
+    "ProbCert.bug4_zero_evidence_rejection",
+    "ProbCert.geometric_exact_moments",
+    "ProbCert.charPolyIminusZ2_eq_det",
+    "ProbCert.quantum_ofps2_unit_disk_zero_free",
+    "ProbCert.quantum_ofps3_unit_disk_zero_free",
+    "ProbCert.exponential_tail_bound_of_pgf_cap",
+    "ProbCert.bug5_pole_radius_witness",
+    "ProbCert.dred_incremental_recert_sound",
+    "ProbCert.checkDRedClosed_sound",
+    "ProbCert.checkProbCert_sound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "2a916e36ad841ac79e9602d78d6f600aa1b82538faffc18b07f69878a4d2d672",
+  "file_sha256": {
+    "lean/Challenge.lean": "f30490eb30dbc7a9aee85c8edc0ddc27cba3f7430d21276cacf405e221ed0b29",
+    "lean/ProbCert.lean": "14ad1b6c53f3c737b31b7bee909ea6a31d26f8d06646e85fa6a65bc1019f9117",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "d472af39b28e839408a110a0b52ec35c13ef2d5e512f1c2d19b14d1944160347",
+    "lean/lake-manifest.json": "473f82d74d78c81315567972b8c371f2a52a3b362a94016a039285ed23042712"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 28,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide; 1 zero-axiom, 3 propext-only, 24 <= {propext, Classical.choice, Quot.sound}); full NDJSON export of all 28 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo probcert-frontier --paranoid --palomar-ready --pretty"
+  }
+}
