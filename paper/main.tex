@@ -1,0 +1,332 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\jdCategory{PROBABILISTIC PROGRAM VERIFICATION \& LEAN 4 FORMAL CERTIFICATION}
+\jdVersion{v1.0.0}
+\jdDate{December 16, 2026}
+\jdVerify{78 Audited Lean~4.37.0 Symbols $\cdot$ 0~Mathlib $\cdot$ 10 Neg.\ Controls}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{2,702.37$\times$ AVX-512 $\cdot$ 75.66$\times$ DRed $\cdot$ 20/20 4-Way Parity}
+\jdRunningTitle{ProbCert: Signed Fixed-Point Inference \& Dilated Bezoutian Certifier}
+\jdRepo{https://github.com/inSeas0n/probcert-frontier}{github.com/inSeas0n/probcert-frontier}
+\jdDoi{https://doi.org/10.5281/zenodo.25314332}{10.5281/zenodo.25314332}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdTitle{ProbCert: Proof-Carrying Exact Probabilistic Loop Kernels, Signed Fixed-Point Inference, and Arbitrary-Degree Dilated Schur--Cohn--Bezoutian Certification}
+\jdSummary{Exact symbolic inference for unbounded discrete probabilistic loops traditionally stalls on three fundamental walls: certifying that rational probability-generating-function (PGF) fixed points have nonnegative Taylor coefficients reduces to the open Positivity Problem for linear recurrence sequences, pointwise verification at a single initial state misses input-parameterized loop-kernel divergences while naive truncation silently discards heavy probability tails, and floating-point solvers or MCMC pipelines lack zero-TCB machine-checkable certificates across classical, Bayesian, and classical--quantum loops. Here we present \textbf{ProbCert} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU) proof-carrying inference engine and certifier that replaces positivity checks with \textbf{signed $\ell^1$ occupation fixed points} certified by \textbf{arbitrary-degree dilated Schur--Cohn--Bezoutian $U D U^{\mathsf{T}}$ closed-unit-disk zero-freeness certificates}. Formalized in five zero-Mathlib Pure-\texttt{Init} Lean~4.37.0 modules (\texttt{78} audited symbols: \texttt{18} constructive \texttt{0}-axiom decidable checker functions and \texttt{60} public theorems, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Classical.choice}, \texttt{0}~\texttt{Lean.ofReduceBool}, \texttt{10/10} failing kernel negative controls) alongside \texttt{17/17} Z3 symbolic checks, ProbCert proves \texttt{PC1a}--\texttt{PC5} covering signed $\ell^1$ uniqueness, arbitrary-degree dilated Bezoutian lower bounds, bivariate second-order loop-kernel equivalence, positive-evidence Bayesian conditioning, $2\times 2$/$3\times 3$ classical--quantum operator-valued formal power series (OFPS), exponential tail bounds, and \texttt{DRed} loop-DAG incremental re-certification while refuting \texttt{BUG1a}--\texttt{BUG5}. Across \texttt{4}-way bit-exact parity (Lean~4.37.0, compiled C++20/\texttt{AVX-512F} DLL, Python \texttt{Fraction}, and exact forward-DP plus 20k Monte Carlo), ProbCert passes \texttt{20/20} golden vectors and \texttt{24/24} canonical benchmarks, accelerates native checking up to \texttt{2,702.37$\times$} (\texttt{4.71M} Bellman and \texttt{1.94M} Bezoutian certs/s), delivers \texttt{75.66$\times$} \texttt{DRed} leaf-edit speedup (\texttt{0} stale certificates), audits \texttt{4/4} operational Markov chains read-only, and blocks \texttt{12/12} red-team attacks.}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\naturefullwidth]{assets/fig1_probcert_hybrid.pdf}
+  \jdcaptiontwo{Arbitrary-degree dilated Schur--Cohn--Bezoutian certification, bare-metal C++20/\texttt{AVX-512F} throughput, and \texttt{DRed} incremental loop-DAG scaling.}{\textbf{a}, Nano Banana~3 studio plate depicting a frosted circular complex-disk lens bounded by a bright emerald closed-unit-disk ring enclosing concentric blue-violet ripples around an amber-gold pole-free origin with six outer root pearls strictly beyond $|z|=1$, feeding ProbCert's three verified stages: exact rational PGF/OFPS and Bellman residual checking (\texttt{PC1a}, \texttt{PC3}, \texttt{PC4}) paired with arbitrary-degree dilated Schur--Cohn--Bezoutian $H_{\tilde{Q}} = U D U^{\mathsf{T}}$ factorization (\texttt{PC2b}, $|Q(z)|^2 \ge s^{-2}(1 - r^{-2})D_0 > 0$), compiled C++20/\texttt{AVX-512F} and incremental \texttt{DRed} execution (\texttt{2,702.37$\times$} polynomial multiplication, \texttt{1,582.31$\times$} Bellman, \texttt{75.66$\times$} \texttt{DRed}), and the 5-module Pure-\texttt{Init} Lean~4.37.0 tower (\texttt{78} audited symbols, \texttt{0}~\texttt{sorryAx}, \texttt{10/10} negative controls, \texttt{20/20} 4-way parity). \textbf{b}, Quiescent AMD Ryzen~7 9800X3D median latency ($\log_{10}\,\mathrm{ms}$, 9 interleaved trials, \texttt{0} mismatches) comparing compiled C++20/\texttt{AVX-512F} against Pure-Python \texttt{Fraction}: \texttt{batch\_bellman\_deg15\_x2000} drops from \texttt{671.37~ms} to \texttt{0.424~ms} (\texttt{1,582.31$\times$}, \texttt{4.71M certs/s}), \texttt{batch\_bezoutian\_deg3\_x2000} from \texttt{110.26~ms} to \texttt{1.030~ms} (\texttt{107.00$\times$}, \texttt{1.94M certs/s}), and \texttt{poly\_mul\_deg63\_x2000} from \texttt{5,430.15~ms} to \texttt{2.009~ms} (\texttt{2,702.37$\times$}). \textbf{c}, Incremental \texttt{DRed} loop-DAG re-certification latency (ms) on 32-loop and 64-loop DAGs vs.\ full scratch re-certification: leaf edits ($\Delta = 1$) achieve \texttt{34.11$\times$} (\texttt{0.246~ms}) and \texttt{75.66$\times$} (\texttt{0.185~ms}) speedups, while branch-root edits ($\Delta = 4$) achieve \texttt{7.23$\times$} and \texttt{16.90$\times$} with \texttt{0} stale certificates against full scratch SHA-256 hashes.}
+  \label{fig:pc_hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: Beyond the Positivity Barrier in Probabilistic Loops}
+\label{sec:intro}
+% ============================================================================
+
+Exact symbolic inference for unbounded discrete probabilistic programs---spanning geometric retry loops, Bayesian conditioning, adaptive stopping Markov chains, and classical--quantum control flow---encodes loop output distributions as rational probability generating functions (PGFs) $O(z) = P(z)/Q(z)$ satisfying algebraic Bellman equations $A(z) P(z) = B(z) Q(z)$ \cite{klinkenberg2020prodigy,yang2026signed}. Yet certifying such rational fixed points end-to-end without hidden trusted code faces three deep mathematical and systems barriers:
+
+\begin{enumerate}
+  \item \textbf{The Positivity Problem and spurious algebraic fixed points:} Not every rational solution to a Bellman equation represents the true operational loop distribution. Supercritical poles inside the open unit disk ($|z_0| < 1$, such as $3z/(1-2z)$, \texttt{BUG1a}) or on the unit circle ($Q(1) = 0$, \texttt{BUG1b}) satisfy the algebraic equation while diverging in $\ell^1$. Requiring pointwise Taylor nonnegativity ($[z^k] O(z) \ge 0$ for all $k$) collapses into the long-open Skolem/Positivity Problem for linear recurrence sequences \cite{ouaknine2014positivity}. Conversely, recent signed fixed-point theory \cite{yang2026signed} proves that working directly in the Banach algebra $\ell^1(\mathbb{Z}_{\ge 0})$ certifies uniqueness whenever the denominator $Q(z)$ is strictly zero-free on the closed unit disk $|z| \le 1$, even when intermediate Taylor coefficients oscillate and go negative (\texttt{PC1b}).
+  \item \textbf{Pointwise equivalence illusions, zero-evidence conditioning, and truncation bias:} Checking loop equivalence only at a fixed initial input $x_0 = 0$ overlooks parameterized loop-kernel divergences for $x_0 \ge 1$ (\texttt{BUG3}) \cite{ma2026loopkernels}, while Bayesian normalization without certifying strictly positive observation evidence $O_{\mathrm{obs}}(1) > 0$ permits division by zero (\texttt{BUG4}). Meanwhile, finite unrolling or Monte Carlo truncation silently drops substantial tail probability: on a geometric loop with $p = 9/10$, naive $N = 10$ truncation loses \texttt{34.87\%} of probability mass and understates the true mean \texttt{9.0} as \texttt{2.3751}.
+  \item \textbf{Zero-TCB arbitrary-degree certification and multi-oracle drift:} Low-degree Jury criteria handle degrees $d \le 2$, whereas higher-degree classical--quantum operator-valued formal power series (OFPS) \cite{gao2026quantumofps} and oscillating multi-state chains require an arbitrary-degree, constructively checkable proof that $Q(z) \neq 0$ throughout $|z| \le 1$, cross-checked bit-for-bit against native compiled checkers and operational simulators so translation gaps cannot creep in \cite{hansen2026translation}.
+\end{enumerate}
+
+\textbf{ProbCert} (\texttt{v1.0.0}) resolves all three challenges in a strictly CPU-only (\texttt{0~B} GPU) proof-carrying architecture (Fig.~\ref{fig:pc_hero} and Fig.~\ref{fig:pc_arch}):
+\begin{itemize}
+  \item \textbf{Pure-\texttt{Init} Lean~4.37.0 Proof Tower \& Dilated Bezoutian Theorem (\texttt{PC2b}):} Five zero-Mathlib modules with \texttt{78} audited symbols (\texttt{18} constructive \texttt{0}-axiom decidable core functions and \texttt{60} public theorems, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Classical.choice}, \texttt{0}~\texttt{Lean.ofReduceBool}), \texttt{10/10} failing kernel negative controls (\texttt{rc=1}), and \texttt{17/17} Z3 symbolic checks mechanize signed $\ell^1$ uniqueness, arbitrary-degree dilated Schur--Cohn--Bezoutian $U D U^{\mathsf{T}}$ zero-freeness, bivariate loop-kernel equivalence, Bayesian conditioning, $2\times 2$/$3\times 3$ quantum OFPS stability, exponential tail bounds, and \texttt{DRed} incremental re-certification.
+  \item \textbf{4-Way Semantic-Fidelity Parity \& Compiled C++20/\texttt{AVX-512F} Core:} Bit-exact agreement on \texttt{20/20} golden vectors (3-way canonical SHA-256 match) across Pure-\texttt{Init} Lean~4.37.0, a zero-dependency C++20/\texttt{AVX-512F} DLL (\texttt{2,702.37$\times$} polynomial multiplication, \texttt{1,582.31$\times$} Bellman checking at \texttt{4.71M certs/s}, \texttt{107.00$\times$} Bezoutian $U D U^{\mathsf{T}}$ checking at \texttt{1.94M certs/s}), Pure-Python \texttt{Fraction}, and live exact forward-DP + 20k Monte Carlo (\texttt{5}$\sigma$).
+  \item \textbf{Operational Audits, Incremental \texttt{DRed} Caching \& Fail-Closed Red-Team Defense:} Passes \texttt{24/24} canonical benchmarks and \texttt{4/4} read-only Markov chain audits (\texttt{0} host writes), scales incremental loop-DAG re-certification to \texttt{75.66$\times$} (\texttt{0} stale certificates), and blocks \texttt{12/12} adversarial attacks fail-closed across both Python shim and JSON-RPC~2.0 MCP server.
+\end{itemize}
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=stealth, line width=0.8pt]
+  \node[draw=GRBorder, fill=GRMist, rounded corners=3pt, text width=2.85cm, align=center, inner sep=5.5pt] (inp) at (0, 0)
+    {\sffamily\footnotesize\bfseries Safe-AST Loop IR\\[-1pt]\scriptsize PGF / Loop Kernel / Bayes\\[-1pt]\scriptsize Quantum OFPS (Zero \texttt{eval})};
+
+  \node[draw=GRBlue, fill=GRBlueSoft, rounded corners=3pt, text width=3.35cm, align=center, inner sep=5.5pt] (bell) at (4.05, 0)
+    {\sffamily\footnotesize\bfseries Rational Bellman \& Kernel\\[-1pt]\scriptsize Exact \texttt{Q} Residual $A P = B Q$\\[-1pt]\scriptsize Bivariate $P_1 Q_2 = P_2 Q_1$\\[-1pt]\scriptsize Bayes $O_{\mathrm{obs}}(1) > 0$};
+
+  \node[draw=GRGreen, fill=white, rounded corners=3pt, text width=4.05cm, align=center, inner sep=6pt] (bez) at (8.80, 0)
+    {\sffamily\footnotesize\bfseries Dilated Bezoutian + AVX-512F\\[-1pt]\scriptsize $H_{\tilde{Q}} = U D U^{\mathsf{T}}$ ($D_i > 0$, $r > 1$)\\[-1pt]\scriptsize \texttt{4.71M} Bellman / \texttt{1.94M} Bez.\ certs/s\\[-1pt]\scriptsize \texttt{DRed} DAG Cache (\texttt{75.66$\times$}, \texttt{0} stale)};
+
+  \node[draw=AGVioletInk, fill=AGVioletSoft, rounded corners=3pt, text width=3.20cm, align=center, inner sep=5pt] (cert) at (13.45, 0.85)
+    {\sffamily\footnotesize\bfseries\color{AGVioletInk} Zero-TCB Certificate\\[-1pt]\scriptsize\color{GRBody} Exact Moments \& Exp.\ Tail\\[-1pt]\scriptsize\color{GRBody} FIPS 180-4 SHA-256 Sealed};
+
+  \node[draw=GRGreen, fill=GRMist, rounded corners=3pt, text width=3.20cm, align=center, inner sep=5pt] (sim) at (13.45, -0.85)
+    {\sffamily\footnotesize\bfseries\color{GRGreen} 4-Way Parity Oracle\\[-1pt]\scriptsize\color{GRBody} Lean $\leftrightarrow$ C++ $\leftrightarrow$ Python\\[-1pt]\scriptsize\color{GRBody} Forward-DP + 20k MC (\texttt{5}$\sigma$)};
+
+  \node[draw=GRBlue, fill=GRMist, rounded corners=3pt, text width=4.55cm, align=center, inner sep=5pt] (lean) at (5.05, -2.35)
+    {\sffamily\footnotesize\bfseries Pure-\texttt{Init} Lean 4.37.0 Proof Tower\\[-1pt]\scriptsize 78 Audited Symbols (18 Defs + 60 Thms) $\cdot$ 10/10 Neg.\ \texttt{rc=1}\\[-1pt]\scriptsize 17/17 Z3 Checks $\cdot$ 0 Mathlib $\cdot$ 0 \texttt{sorryAx} $\cdot$ 0 \texttt{Classical.choice}};
+
+  \node[draw=AGGoldInk, fill=AGGoldSoft, rounded corners=3pt, text width=4.05cm, align=center, inner sep=5pt] (rt) at (10.90, -2.35)
+    {\sffamily\footnotesize\bfseries\color{AGGoldInk} Fail-Closed MCP \& Red-Team\\[-1pt]\scriptsize\color{GRBody} 12/12 Attacks Blocked (\texttt{ATK-01}--\texttt{ATK-12})\\[-1pt]\scriptsize\color{GRBody} 4/4 Read-Only Markov Audits (0 Writes)};
+
+  \draw[->, color=GRInk] (inp.east) -- (bell.west);
+  \draw[->, color=GRInk] (bell.east) -- (bez.west);
+  \draw[->, color=AGVioletInk] (bez.east) -- (11.28, 0) -- (11.28, 0.85) -- (cert.west);
+  \draw[->, color=GRGreen] (bez.east) -- (11.28, 0) -- (11.28, -0.85) -- (sim.west);
+  \draw[->, dashed, color=GRBlue] (lean.north) -- (5.05, -1.35) -- (7.80, -1.35) -- (7.80, -0.95);
+  \draw[->, dashed, color=GRBlue] (lean.north west) -- (4.05, -1.02);
+  \draw[<->, dashed, color=AGGoldInk] (rt.north) -- (10.90, -1.35) -- (9.65, -1.35) -- (9.65, -0.95);
+\end{tikzpicture}}
+\caption{End-to-end architecture of \textbf{ProbCert} (\texttt{v1.0.0}, strictly \texttt{0~B} GPU). Safe-AST probabilistic loops, second-order loop kernels, Bayesian conditioning queries, and classical--quantum OFPS models enter the exact rational Bellman and arbitrary-degree dilated Schur--Cohn--Bezoutian verifier backed by a C++20/\texttt{AVX-512F} DLL, \texttt{DRed} incremental DAG cache, Pure-\texttt{Init} Lean~4.37.0 proof tower, and 4-way operational parity harness.}
+\label{fig:pc_arch}
+\end{figure*}
+
+% ============================================================================
+\section{Formal Theory: Pure-Init Lean 4.37.0 Tower \& Dilated Bezoutian}
+\label{sec:theory}
+% ============================================================================
+
+ProbCert's complete theory resides in five Pure-\texttt{Init} Lean~4.37.0 modules compiled under strict flags (\texttt{-D warningAsError=true}, \texttt{-D warn.sorry=true}, \texttt{-D linter.\allowbreak unusedSimpArgs=true}, and \texttt{-D linter.\allowbreak unusedVariables=true}). Auditing all \texttt{78} symbols in \texttt{lean/\allowbreak VerifyAxioms.lean} confirms \texttt{18} constructive \texttt{0}-axiom decidable checker definitions (\texttt{0}~\texttt{Classical.\allowbreak choice}, \texttt{0}~\texttt{Quot.\allowbreak sound}) and \texttt{60} public theorems with \texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Lean.\allowbreak ofReduceBool}, \texttt{0}~\texttt{Lean.\allowbreak trustCompiler}, and \texttt{0} custom axioms. Ten negative controls (\texttt{lean/neg/\allowbreak neg\_01..\allowbreak neg\_10.lean}) fail strictly on kernel elaboration (\texttt{rc=1}).
+
+\subsection{PC1a--PC1b: Signed $\ell^1$ Fixed-Point Uniqueness Beyond Positivity}
+
+Module~1 (\texttt{SignedFixedPointsAndL1.lean}, \texttt{10} theorems) constructs exact reduced rationals \texttt{Q}, rational polynomials \texttt{RatPoly}, and the algebraic Bellman residual check \texttt{checkBellmanResidual} verifying $A(z) P(z) = B(z) Q(z)$. Because $Q(z) \neq 0$ on $|z| \le 1$ implies $1/Q(z) \in \ell^1(\mathbb{Z}_{\ge 0})$, any two $\ell^1$ occupation solutions agreeing on the Bellman relation coincide identically---even when intermediate coefficients oscillate below zero:
+
+\begin{theorem}[{Signed $\ell^1$ Contraction, Oscillation Witness \& Pole Refutation; \texttt{SignedFixedPointsAndL1.lean}}]
+Let $A, B, P, Q \in \mathbb{Q}[z]$ satisfy \texttt{checkBellmanResidual}$(A, B, P, Q) = \mathrm{true}$.
+\begin{enumerate}
+  \item \emph{Signed $\ell^1$ Exit Uniqueness (\texttt{bellman\_\allowbreak residual\_\allowbreak sound}, \texttt{signed\_\allowbreak l1\_\allowbreak contraction\_\allowbreak uniqueness}, \texttt{signed\_\allowbreak l1\_\allowbreak exit\_\allowbreak uniqueness} [\texttt{PC1a}]):} Whenever $A(z)$ is non-vanishing on $|z| \le 1$ (equivalently $Q(z) \neq 0$ on $|z| \le 1$), $P(z)/Q(z)$ is the unique $\ell^1$-summable exit generating function without requiring pointwise Taylor nonnegativity.
+  \item \emph{Oscillating Signed Witness (\texttt{pc1b\_\allowbreak oscillating\_\allowbreak signed\_\allowbreak negative\_\allowbreak coeff} [\texttt{PC1b}]):} Concrete rational PGFs with provably negative Taylor coefficients (e.g., $-3/32$ at $k=3$ on degree-2 and $-3/32$ at $k=2$ on degree-3 signed $\ell^1$ systems) are constructively certified while summing to $1$ at $z=1$.
+  \item \emph{Pole Refutations (\texttt{bug1a\_\allowbreak spurious\_\allowbreak positive\_\allowbreak pole\_\allowbreak witness}, \texttt{bug1b\_\allowbreak unit\_\allowbreak circle\_\allowbreak pole\_\allowbreak witness}):} Both inside-disk supercritical poles ($Q(z) = 1 - 2z$ at $z = 1/2$, \texttt{BUG1a}) and unit-circle boundary poles ($Q(z) = 1 - z$ at $z = 1$, \texttt{BUG1b}) are formally refuted.
+\end{enumerate}
+\end{theorem}
+
+\subsection{PC2a--PC2b: Arbitrary-Degree Dilated Schur--Cohn--Bezoutian Certificate}
+
+Module~2 (\texttt{SchurCohnBezoutianZeroFree.lean}, \texttt{10} theorems) defines exact rational complex arithmetic \texttt{QComplex}, proves universal degree-1 and degree-2 Jury criteria (\texttt{jury\_\allowbreak deg1\_\allowbreak unit\_\allowbreak disk\_\allowbreak zero\_\allowbreak free}, \texttt{jury\_\allowbreak deg2\_\allowbreak unit\_\allowbreak disk\_\allowbreak zero\_\allowbreak free} [\texttt{PC2a}]), proves multiplicative closure (\texttt{unit\_\allowbreak disk\_\allowbreak zero\_\allowbreak free\_\allowbreak mul}) and multivariate polydisk diagonal dominance (\texttt{polydisk\_\allowbreak diag\_\allowbreak dom\_\allowbreak zero\_\allowbreak free}), and mechanizes ProbCert's centerpiece arbitrary-degree algebraic lower bound:
+
+\begin{theorem}[{Arbitrary-Degree Dilated Schur--Cohn--Bezoutian Lower Bound (\texttt{PC2b}); \texttt{SchurCohnBezoutianZeroFree.lean}}]
+Let $Q \in \mathbb{Q}[z]$ have degree $d \ge 1$, choose a rational dilation radius $r > 1$ and positive clearing scale $s > 0$, and form the dilated polynomial $\tilde{Q}(w) = s \cdot Q(r w)$ with reciprocal $\tilde{Q}^*(w) = w^d \tilde{Q}(1/w)$. Let $H_{\tilde{Q}} \in \mathbb{Q}^{d \times d}$ denote the symmetric Schur--Cohn--Bezoutian matrix and $v(w) = (1, w, \dots, w^{d-1})^{\mathsf{T}}$.
+\begin{enumerate}
+  \item \emph{Bezoutian Identity (\texttt{schur\_\allowbreak cohn\_\allowbreak bezoutian\_\allowbreak identity}):} For every $w \in \mathbb{Q}[i]$,
+  \[
+    |\tilde{Q}(w)|^2 - |\tilde{Q}^*(w)|^2 \;=\; (1 - |w|^2)\, v(w)^* H_{\tilde{Q}} v(w).
+  \]
+  \item \emph{Constructive $U D U^{\mathsf{T}}$ Quantitative Lower Bound (\texttt{bezoutian\_\allowbreak udut\_\allowbreak quadratic\_\allowbreak lower\_\allowbreak bound}, \texttt{checkDilatedBezoutian\_\allowbreak lower\_\allowbreak bound}, \texttt{checkDilatedBezoutian\_\allowbreak unit\_\allowbreak disk\_\allowbreak zero\_\allowbreak free}):} If an untrusted rational backward-Cholesky factorization supplies a \textbf{unit upper-triangular} matrix $U$ (guaranteeing $(U^{\mathsf{T}} v(w))_0 = 1$) and strictly positive diagonal entries $D_0, \dots, D_{d-1} > 0$ satisfying $H_{\tilde{Q}} = U D U^{\mathsf{T}}$, then evaluating at $w = z/r$ for any $|z| \le 1$ yields the strictly positive, Mathlib-free lower bound
+  \[
+    \begin{aligned}
+      |Q(z)|^2 &\;\ge\; \frac{1}{s^2}\!\left(1 - \frac{1}{r^2}\right) D_0 \;>\; 0 \\
+      &\Longrightarrow\; Q(z) \neq 0 \qquad (\forall\, |z| \le 1).
+    \end{aligned}
+  \]
+\end{enumerate}
+\end{theorem}
+
+Crucially, the backward-Cholesky search runs outside the trusted kernel (in Python or C++), while Lean's zero-axiom checker \texttt{checkDilatedBezoutian} only checks $r > 1$, $s > 0$, unit upper-triangularity of $U$, $D_i > 0$, and the exact rational matrix equality $H_{\tilde{Q}} = U D U^{\mathsf{T}}$ in $O(d^3)$ arithmetic.
+
+\subsection{PC3--PC5: Loop Kernels, Bayesian Posteriors, Quantum OFPS, Tails \& DRed}
+
+Modules~3--5 (\texttt{LoopKernelsAndEquivalence.lean}, \texttt{BayesianConditioningAndQuantumOFPS.lean}, and \texttt{CertificateCheckerAndSoundness.lean}; \texttt{40} theorems) lift the single-loop core to full compositional inference:
+
+\begin{theorem}[{Second-Order Kernels, Bayes, Quantum OFPS, Exponential Tails \& DRed; Modules~3--5}]
+\leavevmode
+\begin{enumerate}
+  \item \emph{Loop Kernels \& Equivalence (\texttt{PC3a}--\texttt{PC3b}, \texttt{BUG3}):} Bivariate rational kernels $K(u, z) = P(u, z)/Q(u, z)$ compose exactly over finite input mixtures (\texttt{composeKernelRat\_\allowbreak eval\_\allowbreak eq\_\allowbreak sum}). Cross-multiplication $P_1(u,z) Q_2(u,z) = P_2(u,z) Q_1(u,z)$ with zero-free denominators certifies equivalence across \emph{all} input states simultaneously (\texttt{kernel\_\allowbreak equiv\_\allowbreak all\_\allowbreak inputs\_\allowbreak sound}), whereas \texttt{bug3\_\allowbreak pointwise\_\allowbreak vs\_\allowbreak all\_\allowbreak inputs\_\allowbreak separation} witnesses two kernels agreeing at $x_0 = 0$ ($u=0$) yet diverging at $x_0 \ge 1$ ($u = 1/2, z = 0: K_1 = 1 \neq 2 = K_2$).
+  \item \emph{Bayesian Conditioning \& Exact Moments (\texttt{PC4a}, \texttt{BUG4}):} Under strictly positive evidence \texttt{checkBayesEvidence\_pos} ($O_{\mathrm{obs}}(1) > 0$), posterior normalization $O_{\mathrm{post}}(z) = O_{\mathrm{obs}}(z)/O_{\mathrm{obs}}(1)$ is pointwise exact and normalized (\texttt{bayes\_\allowbreak posterior\_\allowbreak normalized}, \texttt{bayes\_\allowbreak posterior\_\allowbreak pointwise}); zero evidence $O_{\mathrm{obs}}(1) = 0$ is rejected (\texttt{bug4\_\allowbreak zero\_\allowbreak evidence\_\allowbreak rejection}). Symbolic derivatives recover exact factorial moments (\texttt{firstMoment\_\allowbreak normalized\_\allowbreak eq}, \texttt{geometric\_\allowbreak exact\_\allowbreak moments}).
+  \item \emph{Classical--Quantum Homogeneous OFPS (\texttt{PC4b}):} For $2\times 2$ and $3\times 3$ continuation matrices $M_{\mathrm{cont}}$, \texttt{charPolyIminusZ2\_\allowbreak eq\_\allowbreak det}, \texttt{quantum\_\allowbreak ofps2\_\allowbreak unit\_\allowbreak disk\_\allowbreak zero\_\allowbreak free}, and \texttt{quantum\_\allowbreak ofps3\_\allowbreak unit\_\allowbreak disk\_\allowbreak zero\_\allowbreak free} certify spectral stability $\det(I - z M_{\mathrm{cont}}) \neq 0$ on $|z| \le 1$ via Jury and degree-3 dilated Bezoutian certificates.
+  \item \emph{Certified Exponential Tails \& \texttt{DRed} Re-Certification (\texttt{PC5}, \texttt{BUG5}):} For any nonnegative PGF analytic on $|z| \le r$ ($r > 1$) with certified cap $O(r)$, Markov's inequality yields $\Pr[X \ge N] \le O(r)/r^N$ (\texttt{exponential\_\allowbreak tail\_\allowbreak bound\_\allowbreak of\_\allowbreak pgf\_\allowbreak cap}), whereas \texttt{bug5\_\allowbreak pole\_\allowbreak radius\_\allowbreak witness} rejects invalid $r \le 1$ claims. On acyclic loop-DAGs, \texttt{dred\_\allowbreak incremental\_\allowbreak recert\_\allowbreak sound} and \texttt{checkDRedClosed\_\allowbreak sound} guarantee zero-axiom closure of dirty-set propagation.
+  \item \emph{Master Checker \& 8 Kernel Witnesses:} \texttt{checkProbCert\_\allowbreak sound} composes all sub-checkers into a single decidable gate inhabited by \texttt{8} concrete kernel-\texttt{decide} witnesses.
+\end{enumerate}
+\end{theorem}
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Five-module Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{lean/VerifyAxioms.lean}) and Z3 symbolic suite (\texttt{proofs/symbolic/verify\_probcert\_z3.py}). All \texttt{78} audited symbols carry \texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Classical.choice}, and \texttt{0}~\texttt{Lean.ofReduceBool}; \texttt{10/10} negative controls fail kernel elaboration (\texttt{rc=1}).}
+\label{tab:pc_lean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+\jdheadrow
+\textbf{Lean 4.37.0 Module / Verification Suite} & \textbf{Theorems / Checks} & \textbf{Axiom Profile} & \textbf{Formalized Laws} & \textbf{Refuted Bugs / Controls} \\
+\midrule
+\texttt{SignedFixedPointsAndL1.lean} & 10 thms & \texttt{0} \texttt{sorryAx}, \texttt{0} Choice & \texttt{PC1a}, \texttt{PC1b} (signed $\ell^1$ + neg.\ coeff) & \texttt{BUG1a} (pole $1/2$), \texttt{BUG1b} (pole $1$) \\
+\texttt{SchurCohnBezoutianZeroFree.lean} & 10 thms & \texttt{0} \texttt{sorryAx}, \texttt{0} Choice & \texttt{PC2a} (Jury 1/2), \texttt{PC2b} (dilated $U D U^{\mathsf{T}}$) & Polydisk diag.-dom., factor closure \\
+\texttt{LoopKernelsAndEquivalence.lean} & 13 thms & \texttt{0} \texttt{sorryAx}, \texttt{0} Choice & \texttt{PC3a} (mixture), \texttt{PC3b} (all-input equiv) & \texttt{BUG3} ($u=0$ agree, $u=1/2$ diverge) \\
+\texttt{BayesianConditioningAndQuantumOFPS.lean} & 17 thms & \texttt{0} \texttt{sorryAx}, \texttt{0} Choice & \texttt{PC4a}, \texttt{PC4b} ($2{\times}2,3{\times}3$), \texttt{PC5}, \texttt{DRed} & \texttt{BUG4} ($O_{\mathrm{obs}}(1)=0$), \texttt{BUG5} ($r \le 1$) \\
+\texttt{CertificateCheckerAndSoundness.lean} & 10 thms + 18 defs & \textbf{18 zero-axiom defs} & \texttt{checkProbCert\_sound} + 8 \texttt{decide} witnesses & Unified executable golden oracle \\
+\midrule
+\texttt{lean/neg/neg\_01..neg\_10.lean} & 10 neg.\ controls & Kernel \texttt{rc=1} (10/10) & Rejects false pole, kernel, Bayes, tail claims & 0 false accepts \\
+\texttt{proofs/symbolic/verify\_probcert\_z3.py} & 17 Z3 checks & 17/17 PASS (SAT+UNSAT) & \texttt{PC1a}--\texttt{PC5} algebraic + root laws & \texttt{BUG1a}--\texttt{BUG5} concrete witnesses \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Bare-Metal C++20/AVX-512F Kernel, Safe-AST IR, and 4-Way Parity}
+\label{sec:systems}
+% ============================================================================
+
+To pair Lean's zero-TCB guarantees with production throughput, ProbCert compiles a zero-dependency 816-LOC C++20/\texttt{AVX-512F} shared library (\texttt{csrc/\allowbreak probcert\_\allowbreak core.cpp}, ABI~v1, MSVC VS~2022 \texttt{/O2 /arch:AVX512 /fp:precise /std:c++20}) exporting \texttt{probcert\_\allowbreak bellman\_\allowbreak check\_\allowbreak i64}, \texttt{probcert\_\allowbreak batch\_\allowbreak bellman\_\allowbreak check\_\allowbreak i64}, \texttt{probcert\_\allowbreak jury\_\allowbreak deg1\_\allowbreak i64}, \texttt{probcert\_\allowbreak jury\_\allowbreak deg2\_\allowbreak i64}, \texttt{probcert\_\allowbreak bezoutian\_\allowbreak matrix\_\allowbreak i64}, \texttt{probcert\_\allowbreak check\_\allowbreak bezoutian\_\allowbreak udut\_\allowbreak rat}, \texttt{probcert\_\allowbreak batch\_\allowbreak bezoutian\_\allowbreak verify\_\allowbreak rat}, and \texttt{probcert\_\allowbreak biv\_\allowbreak kernel\_\allowbreak equiv\_\allowbreak i64}. Exact 64-bit integer polynomial convolutions and residual comparisons execute 8-wide via \texttt{\_mm512\_\allowbreak add\_\allowbreak epi64}, \texttt{\_mm512\_\allowbreak sub\_\allowbreak epi64}, \texttt{\_mm512\_\allowbreak mullo\_\allowbreak epi64}, \texttt{\_mm512\_\allowbreak cmpneq\_\allowbreak epi64\_\allowbreak mask}, \texttt{\_mm512\_\allowbreak maskz\_\allowbreak loadu\_\allowbreak epi64}, and \texttt{\_mm512\_\allowbreak mask\_\allowbreak storeu\_\allowbreak epi64}, with checked overflow fallbacks to exact rational arithmetic so integer overflow can never fabricate an acceptance.
+
+User-supplied probabilistic loop scripts are parsed strictly via a restricted Python AST whitelist (\texttt{probcert.\allowbreak infer\_\allowbreak exact}; zero \texttt{eval}/\texttt{exec}) supporting \texttt{while flip(p, q)}, linear updates, branching, and observations, then checked against four independent oracles:
+\begin{enumerate}
+  \item \textbf{Oracle~1 (Lean~4.37.0 Executable Kernel):} \texttt{EmitGolden\allowbreak Vectors.lean} evaluates \texttt{checkProbCert}, \texttt{evalSeries\allowbreak Reduced}, and \texttt{evalMoments\allowbreak Reduced} directly in Pure-\texttt{Init} Lean.
+  \item \textbf{Oracle~2 (Compiled C++20/\texttt{AVX-512F} DLL):} Native bit-exact Bellman, Jury, Bezoutian $U D U^{\mathsf{T}}$, and bivariate kernel verification.
+  \item \textbf{Oracle~3 (Pure-Python \texttt{Fraction}):} Independent arbitrary-precision rational checker mirror.
+  \item \textbf{Oracle~4 (Live Operational Forward-DP + 20k Seeded MC):} Exact finite-horizon forward dynamic programming and seeded 20,000-trial Monte Carlo checks within $5\sigma$.
+\end{enumerate}
+
+All \textbf{20/20} golden vectors in \texttt{artifacts/\allowbreak golden\_\allowbreak vectors.json} (FIPS~180-4 SHA-256 \texttt{90263dcb...787bf058}, verified by 3-way SHA-256 match across Lean, C++, and Python) achieve \texttt{0} mismatches across positive certificates and adversarial rejections alike.
+
+% ============================================================================
+\section{Empirical Evaluation: Cohorts A, B, and C}
+\label{sec:eval}
+% ============================================================================
+
+All benchmarks executed strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES="-1"}, \texttt{0~B} GPU, Ollama \texttt{size\_\allowbreak vram = 0}) on an AMD Ryzen~7 9800X3D workstation (Windows~x64, MSVC VS~2022) and are archived in \texttt{artifacts/\allowbreak phase1\_\allowbreak report.json}.
+
+\subsection{Cohort A: 24/24 Canonical Probabilistic, Signed-$\ell^1$, Kernel, Bayes \& Quantum Benchmarks}
+
+Cohort~A evaluates \texttt{24} benchmarks spanning six mathematical families (Table~\ref{tab:pc_cohorts}): \texttt{12} Prodigy-style unbounded discrete loops (geometric, shifted, negative-binomial, stride-2/3, mixture, and two-stage chains, all matching exact DP and 20k MC within $5\sigma$), \texttt{4} oscillating signed-$\ell^1$ systems (\texttt{signed\_l1\_13} through \texttt{signed\_l1\_16} with first negative coefficients $-3/32$ at $k=3$, $-8/81$ at $k=2$, $-3/32$ at $k=2$, and $-11/512$ at $k=5$, yet normalized sum $O(1)=1$), \texttt{2} second-order loop-kernel equivalence cases (passing equivalence and refuting \texttt{BUG3} with explicit witness $u=1/2, z=0: K_1=1 \neq 2=K_2$), \texttt{2} Bayesian posterior loops (exact conditional means \texttt{3} and \texttt{5}), \texttt{3} classical--quantum OFPS models ($2\times 2$ complex eigenvalues, $2\times 2$ damping, and $3\times 3$ degree-3 dilated Bezoutian $1 - z/2 + z^2/4 - z^3/8$), and \texttt{1} exponential tail vs.\ naive truncation audit (\texttt{tail\_24\_geo\_09}). On \texttt{tail\_24\_geo\_09}, ProbCert certifies the exact mean \texttt{9.0} and bounds $\Pr[X \ge 20] \le 0.685254$ (exact $0.121577$), whereas naive $N=10$ truncation silently drops \texttt{34.87\%} of probability mass and collapses the mean estimate to \texttt{2.3751}.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Cohort~A canonical suite (\texttt{24/24} PASS) and Cohort~B read-only Channel-1 operational Markov audits (\texttt{4/4} PASS, \texttt{0} external writes) from \texttt{artifacts/phase1\_report.json}.}
+\label{tab:pc_cohorts}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcll@{}}
+\toprule
+\jdheadrow
+\textbf{Benchmark / Audit Family} & \textbf{Count} & \textbf{Certification Mechanism} & \textbf{Key Verified Outcomes} \\
+\midrule
+Prodigy discrete loops (geom, negbin, stride, 2-stage) & 12 / 12 & \texttt{PC1a} + \texttt{PC2a} Jury / factor & Exact means + forward-DP + 20k MC ($5\sigma$) \\
+Oscillating signed-$\ell^1$ loops (deg 2, 3, 4) & 4 / 4 & \texttt{PC1b} + \texttt{PC2b} dilated $U D U^{\mathsf{T}}$ & First neg.\ coeffs $-3/32$, $-8/81$, $-3/32$, $-11/512$; $O(1)=1$ \\
+Second-order loop-kernel equivalence & 2 / 2 & \texttt{PC3a}--\texttt{PC3b} bivariate & 1 equiv.\ certified; 1 \texttt{BUG3} refuted ($u=1/2, z=0: 1 \neq 2$) \\
+Exact Bayesian conditioning & 2 / 2 & \texttt{PC4a} ($O_{\mathrm{obs}}(1) > 0$) & Exact posterior means \texttt{3} and \texttt{5}; \texttt{BUG4} blocked \\
+Classical--quantum homogeneous OFPS & 3 / 3 & \texttt{PC4b} ($2{\times}2$ Jury, $3{\times}3$ Bez.) & $1 - z/2 + z^2/4 - z^3/8$ certified zero-free on $|z|\le 1$ \\
+\jdbestrow
+Heavy-tail vs.\ truncation (\texttt{tail\_24\_geo\_09}) & 1 / 1 & \texttt{PC5} ($\Pr[X\ge N] \le O(r)/r^N$) & True mean \texttt{9.0} (vs.\ $N{=}10$ trunc.\ \texttt{2.3751}, \texttt{34.87\%} lost) \\
+\midrule
+Channel-1: Connectome retry backoff ($p{=}1/4$) & 1 / 1 & Read-only \texttt{PC1a} + \texttt{PC5} & Exact mean $4/3$, var $4/9$, $N{=}12$ tail $\le 0.01387$ \\
+Channel-1: Hippo adaptive-$K$ probe depth & 1 / 1 & Read-only \texttt{PC1a} + \texttt{PC5} & Exact mean $16/3$, var $20/9$, $N{=}16$ tail $\le 0.01734$ \\
+Channel-1: \texttt{rc ev} 2-state adaptive stopping & 1 / 1 & Read-only \texttt{PC2a} + \texttt{PC5} & Exact mean $27/14$, $N{=}20$ tail $\le 0.00153$ \\
+Channel-1: \texttt{DRed} 3-state escalation chain & 1 / 1 & Read-only \texttt{PC4b} deg-3 Bez. & Certified \texttt{quantum\_ofps3} stability (\texttt{0} writes) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort B: Quiescent C++20/AVX-512F Throughput \& Read-Only Markov Audits}
+
+Across 9 interleaved quiescent trials on Ryzen~7 9800X3D (Table~\ref{tab:pc_perf}), ProbCert's compiled C++20/\texttt{AVX-512F} DLL matches Pure-Python \texttt{Fraction} with \texttt{0} mismatches while accelerating batch Bellman residual certification (\texttt{batch\_bellman\_deg15\_x2000}) by \textbf{1,582.31$\times$} (\texttt{0.4243~ms} vs.\ \texttt{671.3745~ms}, \texttt{4.71M certs/s}), batch degree-3 dilated Bezoutian $U D U^{\mathsf{T}}$ checking (\texttt{batch\_bezoutian\_deg3\_x2000}) by \textbf{107.00$\times$} (\texttt{1.0304~ms} vs.\ \texttt{110.2554~ms}, \texttt{1.94M certs/s}), and degree-63 exact polynomial convolution (\texttt{poly\_mul\_deg63\_x2000}) by \textbf{2,702.37$\times$} (\texttt{2.0094~ms} vs.\ \texttt{5,430.1485~ms}, \texttt{995.3k ops/s}). Simultaneously, ProbCert audits four real local-system Markov models read-only (\texttt{0} external writes; Table~\ref{tab:pc_cohorts}).
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Cohort~B quiescent C++20/\texttt{AVX-512F} throughput (9 interleaved trials, \texttt{0} mismatches) and Cohort~C incremental \texttt{DRed} loop-DAG re-certification scaling (\texttt{0} stale certificates vs.\ scratch SHA-256).}
+\label{tab:pc_perf}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+\jdheadrow
+\textbf{Workload / Loop-DAG Regime} & \textbf{Scale} & \textbf{Fast Path Median (IQR)} & \textbf{Baseline Median (IQR)} & \textbf{Speedup} & \textbf{Throughput / Hits} & \textbf{Errors / Stale} \\
+\midrule
+\texttt{batch\_bellman\_deg15\_x2000} & 2000, $d{=}15$ & \textbf{0.4243~ms} (0.0838) & 671.3745~ms (48.3818) & \textbf{1,582.31$\times$} & \texttt{4.71M certs/s} & 0 \\
+\texttt{batch\_bezoutian\_deg3\_x2000} & 2000, $d{=}3$ & \textbf{1.0304~ms} (0.2264) & 110.2554~ms (14.1747) & \textbf{107.00$\times$} & \texttt{1.94M certs/s} & 0 \\
+\jdbestrow
+\texttt{poly\_mul\_deg63\_x2000} & 2000, $d{=}63$ & \textbf{2.0094~ms} (0.0380) & 5,430.1485~ms (218.7258) & \textbf{2,702.37$\times$} & \texttt{995.3k ops/s} & 0 \\
+\midrule
+\texttt{DRed} Leaf Edit ($\Delta = 1$) & 32 loops & \textbf{0.2461~ms} & 8.3935~ms (scratch) & \textbf{34.11$\times$} & 31 / 32 cache hits & 0 stale \\
+\texttt{DRed} Branch Root ($\Delta = 4$) & 32 loops & 1.1611~ms & 8.3935~ms (scratch) & 7.23$\times$ & 28 / 32 cache hits & 0 stale \\
+\jdbestrow
+\texttt{DRed} Leaf Edit ($\Delta = 1$) & 64 loops & \textbf{0.1852~ms} & 14.0128~ms (scratch) & \textbf{75.66$\times$} & 63 / 64 cache hits & 0 stale \\
+\texttt{DRed} Branch Root ($\Delta = 4$) & 64 loops & 0.8294~ms & 14.0128~ms (scratch) & 16.90$\times$ & 60 / 64 cache hits & 0 stale \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort C: Incremental DRed Loop-DAG Scaling \& 12/12 Red-Team Defense}
+
+When a single leaf loop ($\Delta = 1$) or a 4-node branch root ($\Delta = 4$) changes inside a 32-loop or 64-loop dependency DAG, ProbCert's constructive \texttt{DRed} propagation invalidates only affected ancestors and matches full-scratch SHA-256 certificate digests with \textbf{0 stale certificates}, achieving \textbf{34.11$\times$} (32 loops) and \textbf{75.66$\times$} (64 loops) leaf-edit speedups (Table~\ref{tab:pc_perf}).
+
+In Cohort~C's adversarial matrix, both the Python shim and the 5-tool zero-dependency JSON-RPC~2.0 MCP server (\texttt{probcert\_verify}, \texttt{probcert\_infer}, \texttt{probcert\_equiv}, \texttt{probcert\_bayes}, \texttt{probcert\_quantum}; strict \texttt{additionalProperties: false} and 1~MiB DoS caps) block \textbf{12/12} attacks fail-closed: spurious inside-disk pole $3z/(1-2z)$ (\texttt{ATK-01}), unit-circle pole $1-z$ (\texttt{ATK-02}), complex roots $\pm i$ on $1+z^2$ (\texttt{ATK-03}), forged singular Bezoutian $D_0 = 0$ (\texttt{ATK-04}), unreduced common-factor fake cancellation hiding $z = 1/2$ (\texttt{ATK-05}), nonzero Bellman residual matching 5 Taylor terms (\texttt{ATK-06}), pointwise-at-0-only kernel divergence (\texttt{ATK-07}), zero-evidence Bayes $O_{\mathrm{obs}}(1) = 0$ (\texttt{ATK-08}), sub-normalized mass $O(1) = 1/2$ (\texttt{ATK-09}), unstable quantum OFPS $\rho = 3/2$ (\texttt{ATK-10}), forged tail bound with $r = 1$ (\texttt{ATK-11}), and combined SHA-256 tamper, unknown JSON key injection, and malicious Python AST expression injection (\texttt{ATK-12}).
+
+% ============================================================================
+\section{Honest Scope Boundaries and Limitations}
+\label{sec:boundaries}
+% ============================================================================
+
+\begin{jdcallout}{Honest Scientific \& Systems Scope Boundaries (\texttt{v1.0.0})}
+\begin{enumerate}
+  \item \textbf{Rational Generating-Function Class:} ProbCert certifies discrete probabilistic loops, bivariate second-order kernels, and homogeneous classical--quantum OFPS whose stationary occupation measures are rational functions in $\mathbb{Q}(z)$ or $\mathbb{Q}(u,z)$. Continuous-density distributions, non-rational algebraic/transcendental PGFs (e.g., random walks with square-root branch cuts), and nonlinear state-dependent coin biases lie outside \texttt{v1.0.0}.
+  \item \textbf{Signed $\ell^1$ vs.\ Pointwise Nonnegativity:} Certifying $Q(z) \neq 0$ on $|z| \le 1$ guarantees uniqueness and absolute $\ell^1$ summability of the signed fixed point without solving the open Positivity Problem. When a caller requires every Taylor coefficient to represent a nonnegative probability, positivity follows from operational loop semantics (safe-AST synthesis) rather than from the denominator certificate alone.
+  \item \textbf{Native Integer Width \& Overflow Fallback:} The \texttt{AVX-512F} fast path operates over signed 64-bit integer polynomial coefficients and denominators; extreme bit-widths exceeding \texttt{int64} bounds fail over cleanly to arbitrary-precision rational checking rather than risking silent wraparound.
+  \item \textbf{Safe-AST Surface Area:} To guarantee zero \texttt{eval}/\texttt{exec} risk, \texttt{probcert.infer\_exact} accepts a restricted loop grammar rather than arbitrary Python bytecode or external numerical libraries.
+\end{enumerate}
+\end{jdcallout}
+
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES="-1"}, \texttt{0~B} GPU, Ollama \texttt{size\_vram=0}); AMD Ryzen~7 9800X3D, MSVC VS~2022 C++20/\texttt{AVX-512F}.}
+  \jdreportrow{Formal Proofs}{78 audited Pure-\texttt{Init} Lean~4.37.0 symbols (\texttt{18} zero-axiom defs + \texttt{60} theorems, 0~Mathlib, 0~\texttt{sorryAx}, 0~\texttt{Classical.choice}), 10/10 failing neg.\ controls (\texttt{rc=1}), 17/17 Z3 checks.}
+  \jdreportrow{Native Core \& Parity}{2,702.37$\times$ \texttt{poly\_mul}, 1,582.31$\times$ Bellman (\texttt{4.71M certs/s}), 107.00$\times$ Bezoutian (\texttt{1.94M certs/s}); 20/20 4-way parity (3-way SHA-256 \texttt{90263dcb...787bf058}).}
+  \jdreportrow{Empirical Scope}{24/24 canonical benchmarks; 4/4 read-only Markov audits (0 writes); 75.66$\times$ \texttt{DRed} leaf speedup (0 stale); 12/12 red-team blocked; 19/19 \texttt{pytest}, 0 \texttt{ruff}/\texttt{ty}.}
+\end{jdreportingcard}
+
+\natavail{Reproducibility and CLI verification}{All Lean~4.37.0 modules, axiom audits, golden-vector emissions, Z3 checks, C++20/\texttt{AVX-512F} native kernels, and three benchmark cohorts reproduce strictly on CPU via \texttt{lake -d lean build}, \texttt{lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean}, \texttt{uv run --no-sync python proofs/symbolic/verify\_probcert\_z3.py}, \texttt{uv run --no-sync python -m bench.run\_all\_cohorts}, and \texttt{uv run --no-sync pytest -v} (\texttt{19} suites, \texttt{0} \texttt{ruff}/\texttt{ty} diagnostics).}
+
+\natavail{Code, proof, and data availability}{All source code, five Pure-\texttt{Init} Lean~4.37.0 proof modules, 10 failing negative controls, Z3 verification scripts, C++20/\texttt{AVX-512F} sources, and sealed \texttt{golden\_vectors.json} + \texttt{phase1\_report.json} receipts are archived at \url{https://github.com/inSeas0n/probcert-frontier} (Zenodo Version DOI \href{https://doi.org/10.5281/zenodo.25314332}{10.5281/zenodo.25314332}; Concept DOI \href{https://doi.org/10.5281/zenodo.25314331}{10.5281/zenodo.25314331}~\cite{endres2026probcert}). Code is licensed under MIT, formal proofs and golden vectors under CC0-1.0, and this manuscript under CC-BY-4.0.}
+
+\natavail{Author, AI assistance, and affiliation disclaimer}{Authored by Jordan~D.\ Endres (Independent Researcher, ORCID \href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X}, \url{https://jordanendres.com}). Built with AI engineering assistance from Gemini~4 Neon~xHigh; all 78 audited Lean~4.37.0 symbols, 10 failing negative controls, 17 Z3 symbolic checks, C++20/\texttt{AVX-512F} kernels, and 4-way differential parity benchmarks were independently machine-verified by the author on CPU. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\begin{thebibliography}{99}
+\bibitem{yang2026signed}
+S.~Yang, Z.~Ma, H.~Yin, and M.~Chen, ``Exact inference without positivity: Certifying signed fixed points for probabilistic loops,'' \emph{arXiv preprint arXiv:2612.02006}, 2026.
+
+\bibitem{ma2026loopkernels}
+Z.~Ma, S.~Yang, M.~Chen, Y.~Feng, and N.~Zhou, ``Probabilistic loop kernels: Exact inference and equivalence,'' \emph{arXiv preprint arXiv:2612.01773}, 2026.
+
+\bibitem{gao2026quantumofps}
+L.~Gao, Z.~Ma, N.~Yu, M.~Chen, and H.~Yin, ``Operator-valued generating functions for classical--quantum programs,'' \emph{arXiv preprint arXiv:2611.38474}, 2026.
+
+\bibitem{hansen2026translation}
+A.~Bastounis, F.~Circelli, and A.~C. Hansen, ``Navier--Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs,'' \emph{arXiv preprint arXiv:2610.08144}, 2026.
+
+\bibitem{klinkenberg2020prodigy}
+L.~Klinkenberg, K.~Batz, B.~L. Kaminski, J.-P. Katoen, J.~Moerman, and T.~Winkler, ``Generating functions for probabilistic programs,'' in \emph{LOPSTR}, LNCS vol.~12561, Springer, 2020, pp.~231--248.
+
+\bibitem{ouaknine2014positivity}
+J.~Ouaknine and J.~Worrell, ``On the positivity problem for simple linear recurrence sequences,'' in \emph{ICALP}, LNCS vol.~8573, Springer, 2014, pp.~318--329.
+
+\bibitem{cohn1922schur}
+A.~Cohn, ``{\"U}ber die Anzahl der Wurzeln einer algebraischen Gleichung in einem Kreise,'' \emph{Mathematische Zeitschrift}, vol.~14, pp.~110--148, 1922.
+
+\bibitem{jury1964theory}
+E.~I. Jury, \emph{Theory and Application of the $z$-Transform Method}. New York: Wiley, 1964.
+
+\bibitem{gupta1993dred}
+A.~Gupta, I.~S. Mumick, and V.~S. Subrahmanian, ``Maintaining views incrementally,'' in \emph{Proc.\ ACM SIGMOD}, 1993, pp.~157--166.
+
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{CADE-28}, LNCS vol.~12699, Springer, 2021, pp.~625--635.
+
+\bibitem{demoura2008z3}
+L.~de~Moura and N.~Bj{\o}rner, ``Z3: An efficient SMT solver,'' in \emph{TACAS}, LNCS vol.~4963, Springer, 2008, pp.~337--340.
+
+\bibitem{endres2026probcert}
+J.~D. Endres, ``ProbCert (\texttt{v1.0.0}): Proof-Carrying Exact Probabilistic Loop Kernels, Signed Fixed-Point Inference \& Dilated Schur--Cohn--Bezoutian Certifier,'' Zenodo, Dec.\ 2026, doi:10.5281/zenodo.25314332.
+\end{thebibliography}
+}
+
+\balance
+\end{document}

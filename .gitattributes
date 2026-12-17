@@ -13,3 +13,7 @@ LICENSE text eol=lf
 LICENSE-DATA-CC0 text eol=lf
 SHA256SUMS.txt text eol=lf
 *.dll binary
+*.tex text eol=lf
+*.sty text eol=lf
+*.svg text eol=lf
+*.pdf binary
